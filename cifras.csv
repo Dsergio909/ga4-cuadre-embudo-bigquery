@@ -52,32 +52,37 @@ cuadra_diferencia,0,resultados/maquina/04_cuadre.csv,tipo_fila=resumen;categoria
 sin_items_diferencia,0,resultados/maquina/04_cuadre.csv,tipo_fila=resumen;categoria=sin_items,diferencia,0.0,0
 prod_nombres,429,evidencia/productos_resumen.csv,id=nombres,valor,429,0
 prod_nombres_varios_ids,413,evidencia/productos_resumen.csv,id=nombres_varios_ids,valor,413,0
-prod_nombres_vista_compra,388,evidencia/productos_resumen.csv,id=nombres_vista_compra,valor,388,0
-prod_nombres_solo_vista,33,evidencia/productos_resumen.csv,id=nombres_solo_vista,valor,33,0
+prod_nombres_pantalla_compra,388,evidencia/productos_resumen.csv,id=nombres_pantalla_compra,valor,388,0
+prod_nombres_solo_pantalla,33,evidencia/productos_resumen.csv,id=nombres_solo_pantalla,valor,33,0
 prod_nombres_solo_compra,8,evidencia/productos_resumen.csv,id=nombres_solo_compra,valor,8,0
 ej_fav_tee_ids,3,resultados/maquina/05_productos.csv,item_name=YouTube Women's Favorite Tee White,item_ids_distintos,3,0
-ej_fav_tee_vistas,8.261,resultados/maquina/05_productos.csv,item_name=YouTube Women's Favorite Tee White,sesiones_vista,8261,0
+ej_fav_tee_pantalla,8.261,resultados/maquina/05_productos.csv,item_name=YouTube Women's Favorite Tee White,sesiones_en_pantalla,8261,0
+ej_fav_tee_carrito,47,resultados/maquina/05_productos.csv,item_name=YouTube Women's Favorite Tee White,sesiones_carrito,47,0
 ej_fav_tee_compras,5,resultados/maquina/05_productos.csv,item_name=YouTube Women's Favorite Tee White,sesiones_compra,5,0
-ej_fav_tee_tasa,"0,06",resultados/maquina/05_productos.csv,item_name=YouTube Women's Favorite Tee White,tasa_compra_pct,0.06,2
+ej_fav_tee_pct,"0,06",resultados/maquina/05_productos.csv,item_name=YouTube Women's Favorite Tee White,pct_pantalla_a_compra,0.06,2
 ej_bottle_ids,2,resultados/maquina/05_productos.csv,item_name=Google Bottle Cleaner,item_ids_distintos,2,0
-ej_bottle_vistas,4.596,resultados/maquina/05_productos.csv,item_name=Google Bottle Cleaner,sesiones_vista,4596,0
+ej_bottle_pantalla,4.596,resultados/maquina/05_productos.csv,item_name=Google Bottle Cleaner,sesiones_en_pantalla,4596,0
+ej_bottle_carrito,20,resultados/maquina/05_productos.csv,item_name=Google Bottle Cleaner,sesiones_carrito,20,0
 ej_bottle_compras,4,resultados/maquina/05_productos.csv,item_name=Google Bottle Cleaner,sesiones_compra,4,0
-ej_bottle_tasa,"0,07",resultados/maquina/05_productos.csv,item_name=Google Bottle Cleaner,tasa_compra_pct,0.07,2
+ej_bottle_pct,"0,07",resultados/maquina/05_productos.csv,item_name=Google Bottle Cleaner,pct_pantalla_a_compra,0.07,2
 ej_eco_tee_ids,6,resultados/maquina/05_productos.csv,item_name=Google Land & Sea Women's Eco Tee,item_ids_distintos,6,0
-ej_eco_tee_vistas,7.073,resultados/maquina/05_productos.csv,item_name=Google Land & Sea Women's Eco Tee,sesiones_vista,7073,0
+ej_eco_tee_pantalla,7.073,resultados/maquina/05_productos.csv,item_name=Google Land & Sea Women's Eco Tee,sesiones_en_pantalla,7073,0
+ej_eco_tee_carrito,73,resultados/maquina/05_productos.csv,item_name=Google Land & Sea Women's Eco Tee,sesiones_carrito,73,0
 ej_eco_tee_compras,10,resultados/maquina/05_productos.csv,item_name=Google Land & Sea Women's Eco Tee,sesiones_compra,10,0
-ej_eco_tee_tasa,"0,13",resultados/maquina/05_productos.csv,item_name=Google Land & Sea Women's Eco Tee,tasa_compra_pct,0.13,2
+ej_eco_tee_pct,"0,13",resultados/maquina/05_productos.csv,item_name=Google Land & Sea Women's Eco Tee,pct_pantalla_a_compra,0.13,2
 ej_laptop_ids,2,resultados/maquina/05_productos.csv,item_name=Google Laptop Sleeve Charcoal,item_ids_distintos,2,0
-ej_laptop_vistas,7.840,resultados/maquina/05_productos.csv,item_name=Google Laptop Sleeve Charcoal,sesiones_vista,7840,0
+ej_laptop_pantalla,7.840,resultados/maquina/05_productos.csv,item_name=Google Laptop Sleeve Charcoal,sesiones_en_pantalla,7840,0
+ej_laptop_carrito,25,resultados/maquina/05_productos.csv,item_name=Google Laptop Sleeve Charcoal,sesiones_carrito,25,0
 ej_laptop_compras,12,resultados/maquina/05_productos.csv,item_name=Google Laptop Sleeve Charcoal,sesiones_compra,12,0
-ej_laptop_tasa,"0,14",resultados/maquina/05_productos.csv,item_name=Google Laptop Sleeve Charcoal,tasa_compra_pct,0.14,2
+ej_laptop_pct,"0,14",resultados/maquina/05_productos.csv,item_name=Google Laptop Sleeve Charcoal,pct_pantalla_a_compra,0.14,2
 ej_journal_ids,2,resultados/maquina/05_productos.csv,item_name=Android Small Trace Journal Black,item_ids_distintos,2,0
-ej_journal_vistas,8.959,resultados/maquina/05_productos.csv,item_name=Android Small Trace Journal Black,sesiones_vista,8959,0
+ej_journal_pantalla,8.959,resultados/maquina/05_productos.csv,item_name=Android Small Trace Journal Black,sesiones_en_pantalla,8959,0
+ej_journal_carrito,54,resultados/maquina/05_productos.csv,item_name=Android Small Trace Journal Black,sesiones_carrito,54,0
 ej_journal_compras,14,resultados/maquina/05_productos.csv,item_name=Android Small Trace Journal Black,sesiones_compra,14,0
-ej_journal_tasa,"0,15",resultados/maquina/05_productos.csv,item_name=Android Small Trace Journal Black,tasa_compra_pct,0.15,2
-par_charcoal_a_vista,11.681,resultados/maquina/05_productos.csv,item_name=Google F/C Long Sleeve Tee Charcoal,sesiones_vista,11681,0
+ej_journal_pct,"0,15",resultados/maquina/05_productos.csv,item_name=Android Small Trace Journal Black,pct_pantalla_a_compra,0.15,2
+par_charcoal_a_pantalla,11.681,resultados/maquina/05_productos.csv,item_name=Google F/C Long Sleeve Tee Charcoal,sesiones_en_pantalla,11681,0
 par_charcoal_a_compra,0,resultados/maquina/05_productos.csv,item_name=Google F/C Long Sleeve Tee Charcoal,sesiones_compra,0,0
-par_charcoal_b_vista,0,resultados/maquina/05_productos.csv,item_name=Google F/C Longsleeve Charcoal,sesiones_vista,0,0
+par_charcoal_b_pantalla,0,resultados/maquina/05_productos.csv,item_name=Google F/C Longsleeve Charcoal,sesiones_en_pantalla,0,0
 par_charcoal_b_compra,121,resultados/maquina/05_productos.csv,item_name=Google F/C Longsleeve Charcoal,sesiones_compra,121,0
 moneda_otra,0,evidencia/moneda.csv,,compras_en_otra_moneda,0,0
 moneda_compras,5.692,evidencia/moneda.csv,,compras,5692,0
@@ -87,3 +92,22 @@ difieren_3usd,4,evidencia/cuadre_diferencias.csv,categoria=difiere;diferencia_us
 difieren_4usd,2,evidencia/cuadre_diferencias.csv,categoria=difiere;diferencia_usd=4.0,compras,2,0
 duplicadas_sin_diferencia,269,evidencia/cuadre_diferencias.csv,categoria=duplicada;diferencia_usd=0.0,compras,269,0
 sin_id_sin_diferencia,804,evidencia/cuadre_diferencias.csv,categoria=sin_id;diferencia_usd=0.0,compras,804,0
+repetidas_compras,320,evidencia/compras_repetidas.csv,tipo=misma_compra,compras,320,0
+repetidas_ingreso,21.518,evidencia/compras_repetidas.csv,tipo=misma_compra,ingreso_compra,21518.0,0
+repetidas_1_min,294,evidencia/compras_repetidas.csv,tipo=misma_compra,hasta_1_min,294,0
+otras_mismo_id_compras,15,evidencia/compras_repetidas.csv,tipo=otra_compra,compras,15,0
+otras_mismo_id_ingreso,1.190,evidencia/compras_repetidas.csv,tipo=otra_compra,ingreso_compra,1190.0,0
+lista_vista_eventos,386.068,evidencia/lista_de_productos.csv,evento=view_item;medida=eventos,valor,386068.0,0
+lista_vista_sin_productos,144.192,evidencia/lista_de_productos.csv,evento=view_item;medida=sin_productos,valor,144192.0,0
+lista_vista_un_producto,8.726,evidencia/lista_de_productos.csv,evento=view_item;medida=un_producto,valor,8726.0,0
+lista_carrito_eventos,58.543,evidencia/lista_de_productos.csv,evento=add_to_cart;medida=eventos,valor,58543.0,0
+lista_carrito_promedio,"11,4",evidencia/lista_de_productos.csv,evento=add_to_cart;medida=productos_promedio,valor,11.4,1
+lista_carrito_con_marca,37.257,evidencia/lista_de_productos.csv,evento=add_to_cart;medida=con_marca,valor,37257.0,0
+lista_carrito_con_marca_pct,"63,6",evidencia/lista_de_productos.csv,evento=add_to_cart;medida=pct_con_marca,valor,63.64,1
+lista_carrito_sin_marca,21.286,evidencia/lista_de_productos.csv,evento=add_to_cart;medida=sin_marca,valor,21286.0,0
+lista_carrito_por_sesion,18,evidencia/lista_de_productos.csv,evento=add_to_cart;medida=productos_por_sesion_en_lista,valor,18.05,0
+lista_sin_marca_nov,"8,8",evidencia/lista_de_productos.csv,evento=add_to_cart;medida=pct_sin_marca_202011,valor,8.78,1
+lista_sin_marca_dic,"37,2",evidencia/lista_de_productos.csv,evento=add_to_cart;medida=pct_sin_marca_202012,valor,37.19,1
+lista_sin_marca_ene,"48,1",evidencia/lista_de_productos.csv,evento=add_to_cart;medida=pct_sin_marca_202101,valor,48.1,1
+lista_marcados_comprados,"48,2",evidencia/lista_de_productos.csv,evento=sesion con compra;medida=pct_marcados_comprados,valor,48.23,1
+lista_solo_lista_comprados,"3,4",evidencia/lista_de_productos.csv,evento=sesion con compra;medida=pct_solo_en_la_lista_comprados,valor,3.4,1

@@ -158,9 +158,27 @@ cuentas que no son una celda se sacaron con Python leyendo esos CSV, y se dice c
    ninguna en más (`evidencia/cuadre_diferencias.csv`). Es consistente con redondeos u ofuscación, pero eso es una lectura, no una prueba. Límite: el
    chequeo no mira `item_revenue_in_usd`.
 
+## Correcciones del 22-dic-2026
+
+1. **Los productos de `items` son la lista de la página.** `05_productos` contaba como visto y como agregado al carrito cada
+   producto que venía en el evento. La pista fue que salían 18,05 productos distintos por sesión con carrito (274.141 pares
+   en 15.188 sesiones). El chequeo `sql/chequeos/lista_de_productos.sql` lo confirmó (`evidencia/lista_de_productos.md`).
+   **Decisión:** la pregunta 3 pasa a ser «¿Qué productos salen mucho en pantalla y se compran poco?». `sesiones_vista` se
+   llama ahora `sesiones_en_pantalla` y conserva sus cifras, porque lo que estaba mal era lo que yo decía de ellas.
+   `sesiones_carrito` cuenta solo el producto con `quantity` mayor que cero: los pares bajan de 274.141 a 29.591. Las tasas
+   se llaman `pct_pantalla_a_carrito` y `pct_pantalla_a_compra`. La de compra no cambia; la de carrito sí.
+   **Resultado:** `job_i0wEF8bdKXPe-BXZQMlr1UrIIZ7V`, 429 filas, los mismos nombres. Los 5 ejemplos del README son los mismos.
+2. **«Ver productos» en el embudo.** `view_item` también sale en páginas con lista y a veces sin ningún producto. El embudo
+   cuenta el evento y no los productos, así que sus cifras no cambian. **Decisión:** se aclara en `sql/03_embudo.sql` y en el
+   README. La consulta corrió otra vez (`job_3HHaRQxEWmhr2QV6vPc8fiNH-7T2`) y sus 791 filas salieron idénticas.
+3. **Las 335 duplicadas.** Comparando usuario, sesión, monto y productos, 320 son la misma compra registrada dos veces
+   (21.518) y 15 son compras distintas que comparten el id (1.190). Es el chequeo `sql/chequeos/compras_repetidas.sql`
+   (`evidencia/compras_repetidas.md`). **Decisión:** `04_cuadre` sigue igual, porque su regla es el id. Lo que cambia es el
+   consejo: para sumar el ingreso se sacan las 320, no las 335.
+
 ## Lista de comprobación final
 
-Estado al 14-dic-2026.
+Estado al 22-dic-2026.
 
 - [ ] `evidencia/licencia.md` con URL, fecha y texto de los términos. A medias: se buscó y no se encontró texto de
   licencia. **Decisión del dueño (22-dic-2026):** se publican solo resúmenes con crédito a Google; la lista compra por
@@ -168,14 +186,16 @@ Estado al 14-dic-2026.
 - [x] `evidencia/bytes_consola.csv`: bytes estimados de cada consulta y de cada prueba (texto de la consola, redondeado).
 - [x] Las 8 pruebas de `pruebas_sql/bigquery/` dieron `coincide = true` el 14-dic-2026. Cambiaron los eventos de prueba
   y `05_productos.sql`, y las 7 que leen eventos se volvieron a correr ese día (17:36 a 17:38): las 7 dieron `true`.
+  Volvieron a cambiar el 22-dic-2026 y las 7 se corrieron por tercera vez (16:50 a 16:53): las 7 dieron `true`.
 - [x] `resultados/maquina/`, `resultados/excel/` y `resultados/manifiesto.json` con las 8 consultas (`05_productos`
-  corrida de nuevo y normalizada con su huella).
+  y `03_embudo` corridas de nuevo el 22-dic-2026 y normalizadas con su huella).
 - [x] Chequeo de moneda en `evidencia/moneda.md` (paso 5): 0 de 5.692 compras en otra moneda.
-- [x] `scripts/correr_pruebas.py`: 150 aprobadas, 0 omitidas, 0 fallidas (22-dic-2026).
+- [x] `scripts/correr_pruebas.py`: 164 aprobadas, 0 omitidas, 0 fallidas (22-dic-2026).
 - [x] `scripts/normalizar.py --verificar`: «Manifiesto al día».
 - [x] Días con datos = tablas que reporta `00_perfil` (lo revisa una prueba): 92 y 92.
 - [x] Hoja de Sheets con números como números. En vez de leer 5 celdas se compararon las sumas de cada columna con los CSV
-  (14-dic-2026) y, en la pestaña `04_diferencias`, las 11 filas completas (22-dic-2026).
+  (14-dic-2026) y, en la pestaña `04_diferencias`, las 11 filas completas (22-dic-2026). En `05_productos` se compararon las 429
+  filas completas después de corregirla (22-dic-2026).
 - [x] Tablero armado (22-dic-2026). El rango fijo 01/11/2020 a 31/01/2021 va en g08, no en todo el informe (ver «Cómo
   quedó» en `docs/tablero.md`).
 - [x] `evidencia/cotejo_tablero.csv` sin filas distintas de «si»: 3.656 cifras, 0 diferencias (22-dic-2026).
