@@ -146,9 +146,9 @@ Advertencias sobre estas cifras:
 - **El carrito es un mínimo.** <!-- cifras -->Los eventos que no dicen cuál producto se agregó son el 8,8 % en noviembre, el
   37,2 % en diciembre y el 48,1 % en enero<!-- /cifras -->. Un producto que se vendió más en enero sale con menos carritos
   de los que tuvo, así que esa columna no sirve para comparar un producto con otro.
-- **Hay una gorra que se sale de todo.** <!-- cifras -->YouTube Twill Sandwich Cap Black tiene 1.851 sesiones con carrito, el
-  18,60 % de las que la tuvieron en pantalla, y solo 88 de compra<!-- /cifras -->. No sé si la agregaron tanto o si la cantidad ya
-  venía puesta en la página, así que no saco conclusiones de esa cifra.
+- **Hay una gorra que se sale de todo.** <!-- cifras -->YouTube Twill Sandwich Cap Black tiene 1.851 sesiones con carrito y
+  solo 88 de compra. De las sesiones en que salió en pantalla, en el 18,60 % también está en el carrito<!-- /cifras -->. No sé si la
+  agregaron tanto o si la cantidad ya venía puesta en la página, así que no saco conclusiones de esa cifra.
 - **Una fila no siempre es un solo producto.** Dos productos distintos con el mismo nombre quedan en una sola fila.
   Y en <!-- cifras -->413 de los 428 nombres<!-- /cifras --> se juntaron más de un id. No comprobé si esos ids son
   variantes del mismo producto (talla o color) o ids repetidos para lo mismo.

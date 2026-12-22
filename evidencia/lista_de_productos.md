@@ -20,6 +20,6 @@
 - Límite: el carrito queda como un mínimo. La marca falta cada vez más: 8,78 % de los eventos en noviembre, 37,19 % en diciembre y
   48,1 % en enero. No sé por qué falta.
 - Caso raro: YouTube Twill Sandwich Cap Black tiene 1851 sesiones con carrito y 88 de compra (`resultados/maquina/05_productos.csv`).
-  Es el 18,6 % de las sesiones en que salió; el que sigue, entre los de 4000 sesiones en pantalla o más, tiene 9,15 %. No sé si
-  la agregaron tanto o si la cantidad ya venía puesta en la página.
+  En el 18,6 % de las sesiones en que salió también está en el carrito; el que sigue, entre los de 4000 sesiones en pantalla o
+  más, tiene 9,15 %. No sé si la agregaron tanto o si la cantidad ya venía puesta en la página.
 - Sin comprobar: que la cantidad signifique lo mismo en otras tiendas. Es lo que se ve en esta muestra, no una regla de GA4.
