@@ -49,8 +49,8 @@ En Data Studio: «Crear» > «Fuente de datos» > «Google Sheets», una fuente 
 | 04_diferencias | compras, compra_mayor, compra_menor | Número | Suma |
 | 05_productos | item_name | Texto | No aplica |
 | 05_productos | item_ids_distintos | Número | Ninguna (se muestra tal cual) |
-| 05_productos | sesiones_vista, sesiones_carrito, sesiones_compra | Número | Suma |
-| 05_productos | tasa_carrito_pct, tasa_compra_pct | Número (2 decimales) | Ninguna |
+| 05_productos | sesiones_en_pantalla, sesiones_carrito, sesiones_compra | Número | Suma |
+| 05_productos | pct_pantalla_a_carrito, pct_pantalla_a_compra | Número (2 decimales) | Ninguna |
 | 06_fuentes | fuente_adquisicion, medio_adquisicion | Texto | No aplica |
 | 06_fuentes | usuarios, sesiones, compras | Número | Suma |
 | 06_fuentes | ingreso | Número (moneda USD, 2 decimales) | Suma |
@@ -123,17 +123,19 @@ columna `estado`). g03 va sin rojo, porque todas sus filas son de compras que no
 
 Barras de g04 en ciruela, sin etiquetas de adorno, con el número a la derecha. g05 y g06 lado a lado (6 y 6 columnas).
 
-### Página 3 · Productos y día a día. Título: «¿Qué productos se ven mucho y se compran poco?»
+### Página 3 · Productos y día a día. Título: «¿Qué productos salen mucho en pantalla y se compran poco?»
 
 | Gráfico | Tipo | Origen | Dimensiones | Métricas | Orden | Filtro |
 |---|---|---|---|---|---|---|
-| g07_productos | Tabla | 05_productos | item_name | item_ids_distintos, sesiones_vista, sesiones_carrito, sesiones_compra, tasa_carrito_pct, tasa_compra_pct | sesiones_vista, descendente | (ninguno) |
+| g07_productos | Tabla | 05_productos | item_name | item_ids_distintos, sesiones_en_pantalla, sesiones_carrito, sesiones_compra, pct_pantalla_a_carrito, pct_pantalla_a_compra | sesiones_en_pantalla, descendente | (ninguno) |
 | g08_diario | Serie temporal | 02_diario | fecha | ingreso (ciruela), ingreso_media_movil_7d (gris) | fecha, ascendente | (ninguno) |
 | g09_fuentes | Tabla | 06_fuentes | fuente_adquisicion, medio_adquisicion | usuarios, sesiones, compras, ingreso | ingreso, descendente | (ninguno) |
 
 g07 muestra 25 filas por página. Cada fila es un producto por su nombre limpio (sin espacios a los lados y con
-`&quot;` escrito como `"`), no por `item_id`: en la muestra la vista y la compra del mismo producto llegan con ids
-distintos. `item_ids_distintos` dice cuántos ids se juntaron en esa fila. En g08 la media móvil empieza el 07/11/2020 (antes no hay 7 días).
+`&quot;` escrito como `"`), no por `item_id`: en la muestra la lista de la página y la compra del mismo producto llegan
+con ids distintos. `item_ids_distintos` dice cuántos ids se juntaron en esa fila. «En pantalla» es que el producto venía en la
+lista de la página, no que alguien lo abriera; en el carrito cuenta solo el producto con cantidad (ver el README). Subtítulo de
+g07: «Sesiones en que cada producto salió en pantalla, se agregó al carrito y se compró». En g08 la media móvil empieza el 07/11/2020 (antes no hay 7 días).
 g09 va debajo de g08, a todo el ancho, con 25 filas por página y el subtítulo «Ingreso y sesiones por fuente y
 medio con que llegó el usuario la primera vez». No es la fuente de cada sesión ni de cada compra: en el export de
 GA4, `traffic_source` es la fuente de la primera adquisición del usuario (ver el README). Sumar usuarios o sesiones
@@ -165,6 +167,11 @@ Los 9 gráficos están hechos y el cotejo da 3.656 cifras y 0 diferencias. El in
 - **g02** se exportó desde un duplicado temporal en forma de tabla.
 - **Bordes** en `#d9dbe0`: sin aplicar.
 - **Capturas 01 a 03:** salen del PDF que exporta Data Studio, no de la pantalla.
+- **g07 cambió el mismo 22-dic-2026.** La primera versión contaba como visto y agregado todo lo que venía en la lista de la
+  página. Corregí `05_productos`, la pestaña de la hoja, los nombres de las columnas, el título y el subtítulo, y cotejé otra vez
+  las 3.656 cifras.
+- **PDF:** hay que bajarlo desde «Ver». Desde «Editar», g07 salió ordenada por `item_ids_distintos` y no por
+  `sesiones_en_pantalla`, aunque en pantalla se veía bien.
 
 Antes de compartir el informe con alguien: la hoja que lo alimenta sí tiene la lista compra por compra en la pestaña
 `04_cuadre`. Habría que dejar ahí solo los resúmenes.
