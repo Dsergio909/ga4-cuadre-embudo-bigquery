@@ -1,0 +1,28 @@
+tipo,archivo,job_id,bytes_estimados_texto_consola,bytes_estimados_entero_aprox,bytes_procesados_texto_consola,bytes_facturados_texto_consola,bytes_facturados_entero_aprox,hora_local_consola
+prueba,prueba_00_perfil.sql,job_vf8Q7HSUp7-ZffTeEW573T_Tk4Lk,0 B,0,0 B,0 B,0,16:57
+prueba,prueba_01_calidad.sql,job_th0OoqwWHizLPeMX35DHQBvRLAjD,0 B,0,0 B,0 B,0,16:58
+prueba,prueba_02_diario.sql,job_XkM1Hx5exBfUAHMwc60iwGCh-Jpg,0 B,0,0 B,0 B,0,16:58
+prueba,prueba_03_embudo.sql,job_VqlzYxljiMVsNuGxVSzn2Hz37zmw,0 B,0,0 B,0 B,0,16:59
+prueba,prueba_04_cuadre.sql,job_vDz1ys2UhkXfatlU6gq9hRlf6g7l,0 B,0,0 B,0 B,0,16:59
+prueba,prueba_05_productos.sql,job_M9sjoxrCJ8dKz5BMrreJfbjYU1aF,0 B,0,0 B,0 B,0,17:00
+prueba,prueba_06_fuentes.sql,job_fAZgb5S_VJtod2SLsMpIPYJH7eWQ,0 B,0,0 B,0 B,0,17:00
+prueba,prueba_control_totales.sql,job_Eu2mLE_Y_4jhOXVyVtUqEgGEjaTP,0 B,0,0 B,0 B,0,17:01
+consulta,00_perfil.sql,job_Q-zKjNS7zd5vIviZtu2eNjZtqYGP,0 B,0,0 B,0 B,0,17:02
+consulta,01_calidad.sql,job_NnHi9_V-A2n6r_ELQvPvuG4sC5dx,2.02 GB,2168958484,2.02 GB,2.02 GB,2168958484,17:03
+consulta,02_diario.sql,job_IrNO3yhuKGayqSNO2ZJHGiQYw6tA,1 GB,1073741824,1 GB,1 GB,1073741824,17:05
+consulta,03_embudo.sql,job_uY6ZtG6yxKEWvK2rPcFWakOzk5Z6,1.04 GB,1116691497,1.04 GB,1.04 GB,1116691497,17:06
+consulta,04_cuadre.sql,job_CAQot4E8SbOEnaAWsIh-i73TWj2f,1.14 GB,1224065679,1.14 GB,1.14 GB,1224065679,17:07
+consulta,05_productos.sql,job_bdWzK7ln8wa1_UHsiuJLyCV0x9Hl,1.09 GB,1170378588,1.09 GB,1.09 GB,1170378588,17:08
+consulta,06_fuentes.sql,job_sRY37qWg6_jcO37AFn_K2DicPEDL,1.01 GB,1084479242,1.01 GB,1.01 GB,1084479242,17:09
+consulta,control_totales.sql,job_kOwKlu4bPiAuMk3LFPozfQHGbQUH,94.37 MB,98954117,94.37 MB,95 MB,99614720,17:09
+chequeo,chequeo_fuente_por_usuario.sql,job_q69yUEBolZBYI5TE3K9ZAgB-KS_9,169.59 MB,177828004,169.59 MB,170 MB,178257920,17:10
+prueba_2a_corrida,prueba_05_productos.sql,job_jC8VSCiYhDkJQdqCYNX_MTPkSfyV,0 B,0,0 B,0 B,0,17:36
+prueba_2a_corrida,prueba_01_calidad.sql,job_GqU2PL09WAFWZR9WkyzxDGGGEZLV,0 B,0,0 B,0 B,0,17:36
+prueba_2a_corrida,prueba_02_diario.sql,job_dLGWxc9RvLhNW81BoLOVfA8jAfl-,0 B,0,0 B,0 B,0,17:37
+prueba_2a_corrida,prueba_03_embudo.sql,job_3tofM-djZ56TxIepSoj-NDb3maR6,no leido (procesado 0 B),,0 B,0 B,0,17:37
+prueba_2a_corrida,prueba_04_cuadre.sql,job_cTKhN5Dfcd79J97gq4VjUMEs4w2E,no leido (procesado 0 B),,0 B,0 B,0,17:38
+prueba_2a_corrida,prueba_06_fuentes.sql,job_ykQ0JOznKhF-9UBEFGzY7W6LWEfa,0 B,0,0 B,0 B,0,17:38
+prueba_2a_corrida,prueba_control_totales.sql,job_CALTJOpNRocGK0GZnXwtaweaYl-S,0 B,0,0 B,0 B,0,17:38
+consulta_2a_corrida,05_productos.sql,job_3DooNXfcJprPWgR_KdGvNWGVYFRI,1.09 GB,1170378588,1.09 GB,1.09 GB,1170378588,17:39
+chequeo,chequeo_moneda.sql,job_y_aCjI_w1sZUVNBzYWP1Xt3wXgV1,53.45 MB,56046387,53.45 MB,54 MB,56623104,17:40
+chequeo_2a_corrida,chequeo_fuente_por_usuario.sql,job_CnA5h9xaSKhTGg_g9PpLREsEhrqe,169.59 MB,177828004,169.59 MB,170 MB,178257920,17:41

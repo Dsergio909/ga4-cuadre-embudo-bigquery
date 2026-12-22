@@ -1,0 +1,57 @@
+corte,valor,paso_orden,paso,sesiones,pct_del_anterior,pct_del_inicio,caida_sesiones,por_que
+total,total,1,session_start,8,100.00,100.00,0,"Sesiones con session_start en rango: 101 de u1, 101 de u8, 201, 301, 102, 901, 902 y 401. La 701 no tiene session_start y la 601 es del 1-feb"
+total,total,2,view_item,6,75.00,75.00,2,"Ven producto después de iniciar: 101 de u1, 101 de u8, 201, 301, 102 y 901. La 902 y la 401 no. 6/8"
+total,total,3,add_to_cart,4,66.67,50.00,2,"101 de u1, 301, 102 y 901 (su add_to_cart tiene la misma hora que view_item: cuenta). La 201 pagó sin carrito y u8 agregó al carrito ANTES de ver el producto: las dos se quedan en view_item. 4/6 y 4/8"
+total,total,4,begin_checkout,2,50.00,25.00,2,"101 de u1 y 901. La 201 sí hizo begin_checkout, pero no cuenta porque no pasó por el carrito"
+total,total,5,add_shipping_info,2,100.00,25.00,0,101 de u1 y 901
+total,total,6,add_payment_info,2,100.00,25.00,0,101 de u1 y 901
+total,total,7,purchase,2,100.00,25.00,0,"101 de u1 y 901. Las compras de 201, 301, 902 y 401 no cuentan: les falta un paso anterior"
+dispositivo,desktop,1,session_start,3,100.00,100.00,0,"101 de u1, 102 y 401 (la 701 también es desktop, pero no tiene session_start)"
+dispositivo,desktop,2,view_item,2,66.67,66.67,1,"101 de u1 y 102. 2/3"
+dispositivo,desktop,3,add_to_cart,2,100.00,66.67,0,101 de u1 y 102
+dispositivo,desktop,4,begin_checkout,1,50.00,33.33,1,Solo 101 de u1. 1/2 y 1/3
+dispositivo,desktop,5,add_shipping_info,1,100.00,33.33,0,Solo 101 de u1
+dispositivo,desktop,6,add_payment_info,1,100.00,33.33,0,Solo 101 de u1
+dispositivo,desktop,7,purchase,1,100.00,33.33,0,Solo 101 de u1
+dispositivo,mobile,1,session_start,2,100.00,100.00,0,"201 y 101 de u8: su primer evento fue en mobile, aunque siguió en desktop"
+dispositivo,mobile,2,view_item,2,100.00,100.00,0,201 y 101 de u8
+dispositivo,mobile,3,add_to_cart,0,0.00,0.00,2,201 no pasó por el carrito y u8 lo hizo antes de ver el producto
+dispositivo,mobile,4,begin_checkout,0,,0.00,0,"0 de 0: la tasa queda vacía, no 0 ni 100"
+dispositivo,mobile,5,add_shipping_info,0,,0.00,0,Igual
+dispositivo,mobile,6,add_payment_info,0,,0.00,0,Igual
+dispositivo,mobile,7,purchase,0,,0.00,0,"Igual: la compra T200 no entra al embudo ordenado"
+dispositivo,tablet,1,session_start,3,100.00,100.00,0,"301, 901 y 902"
+dispositivo,tablet,2,view_item,2,66.67,66.67,1,"301 y 901. La 902 compró sin ver productos. 2/3"
+dispositivo,tablet,3,add_to_cart,2,100.00,66.67,0,301 y 901
+dispositivo,tablet,4,begin_checkout,1,50.00,33.33,1,"Solo 901: la 301 compró sin begin_checkout. 1/2 y 1/3"
+dispositivo,tablet,5,add_shipping_info,1,100.00,33.33,0,Solo 901
+dispositivo,tablet,6,add_payment_info,1,100.00,33.33,0,Solo 901
+dispositivo,tablet,7,purchase,1,100.00,33.33,0,Solo 901
+pais,(sin dato),1,session_start,1,100.00,100.00,0,401 (país NULL)
+pais,(sin dato),2,view_item,0,0.00,0.00,1,401 no vio productos
+pais,(sin dato),3,add_to_cart,0,,0.00,0,0 de 0
+pais,(sin dato),4,begin_checkout,0,,0.00,0,0 de 0
+pais,(sin dato),5,add_shipping_info,0,,0.00,0,0 de 0
+pais,(sin dato),6,add_payment_info,0,,0.00,0,0 de 0
+pais,(sin dato),7,purchase,0,,0.00,0,"0 de 0: sus dos compras no entran"
+pais,<Other>,1,session_start,1,100.00,100.00,0,301 (país <Other>)
+pais,<Other>,2,view_item,1,100.00,100.00,0,301
+pais,<Other>,3,add_to_cart,1,100.00,100.00,0,301
+pais,<Other>,4,begin_checkout,0,0.00,0.00,1,301 compró sin begin_checkout
+pais,<Other>,5,add_shipping_info,0,,0.00,0,0 de 0
+pais,<Other>,6,add_payment_info,0,,0.00,0,0 de 0
+pais,<Other>,7,purchase,0,,0.00,0,0 de 0
+pais,Canada,1,session_start,2,100.00,100.00,0,"201 y 101 de u8, por el país de su primer evento (la 601 también es de Canada pero es del 1-feb)"
+pais,Canada,2,view_item,2,100.00,100.00,0,201 y 101 de u8
+pais,Canada,3,add_to_cart,0,0.00,0.00,2,Ninguna de las dos llegó al carrito en orden
+pais,Canada,4,begin_checkout,0,,0.00,0,0 de 0
+pais,Canada,5,add_shipping_info,0,,0.00,0,0 de 0
+pais,Canada,6,add_payment_info,0,,0.00,0,0 de 0
+pais,Canada,7,purchase,0,,0.00,0,0 de 0
+pais,United States,1,session_start,4,100.00,100.00,0,"101 de u1, 102, 901 y 902"
+pais,United States,2,view_item,3,75.00,75.00,1,"101 de u1, 102 y 901. 3/4"
+pais,United States,3,add_to_cart,3,100.00,75.00,0,"101 de u1, 102 y 901"
+pais,United States,4,begin_checkout,2,66.67,50.00,1,101 de u1 y 901. 2/3 y 2/4
+pais,United States,5,add_shipping_info,2,100.00,50.00,0,101 de u1 y 901
+pais,United States,6,add_payment_info,2,100.00,50.00,0,101 de u1 y 901
+pais,United States,7,purchase,2,100.00,50.00,0,101 de u1 y 901

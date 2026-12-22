@@ -1,0 +1,18 @@
+# Copia este archivo como config.toml (ese no va a git) y ajusta lo que haga falta.
+
+[bigquery]
+# ID del proyecto de Google Cloud que paga las consultas (el del sandbox sirve).
+# Mejor en la variable de entorno GA4_PROYECTO_FACTURACION. Déjalo vacío aquí.
+proyecto_facturacion = ""
+
+[costo]
+# Tope por consulta: si el dry run estima más bytes que esto, correr.py se detiene sin correr.
+# 10 GiB. Es un techo de seguridad, no una estimación del tamaño de la muestra:
+# ese tamaño lo dice 00_perfil.sql. Si 00_perfil muestra otra cosa, se ajusta antes de seguir.
+tope_bytes_por_consulta = 10737418240
+
+# maximum_bytes_billed = estimación del dry run + 20 %, pero nunca menos que esto ni más que el tope.
+# Si este piso pasa del tope, correr.py no corre nada.
+# La página de precios de BigQuery habla de un mínimo de 10 MB por tabla leída (sin comprobar
+# en esta vuelta): con una estimación muy pequeña, como la de 00_perfil, la consulta fallaría. 10 MiB.
+piso_maximum_bytes_billed = 10485760

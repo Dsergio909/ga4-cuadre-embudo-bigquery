@@ -1,0 +1,89 @@
+id,texto_readme,archivo,filtro,columna,valor,decimales
+ingreso_compras,362.165,resultados/maquina/04_cuadre.csv,tipo_fila=total,ingreso_compra,362165.0,0
+ingreso_productos,362.110,resultados/maquina/04_cuadre.csv,tipo_fila=total,ingreso_items,362110.0,0
+diferencia_total,55,resultados/maquina/04_cuadre.csv,tipo_fila=total,diferencia,55.0,0
+compras_total,5.692,resultados/maquina/04_cuadre.csv,tipo_fila=total,transacciones,5692,0
+cuadra_compras,3.618,resultados/maquina/04_cuadre.csv,tipo_fila=resumen;categoria=cuadra,transacciones,3618,0
+difiere_compras,833,resultados/maquina/04_cuadre.csv,tipo_fila=resumen;categoria=difiere,transacciones,833,0
+difiere_diferencia,78,resultados/maquina/04_cuadre.csv,tipo_fila=resumen;categoria=difiere,diferencia,78.0,0
+duplicada_compras,335,resultados/maquina/04_cuadre.csv,tipo_fila=resumen;categoria=duplicada,transacciones,335,0
+duplicada_diferencia,10,resultados/maquina/04_cuadre.csv,tipo_fila=resumen;categoria=duplicada,diferencia,10.0,0
+duplicada_ingreso,22.708,resultados/maquina/04_cuadre.csv,tipo_fila=resumen;categoria=duplicada,ingreso_compra,22708.0,0
+sin_items_compras,0,resultados/maquina/04_cuadre.csv,tipo_fila=resumen;categoria=sin_items,transacciones,0,0
+sin_id_compras,906,resultados/maquina/04_cuadre.csv,tipo_fila=resumen;categoria=sin_id,transacciones,906,0
+sin_id_diferencia,-33,resultados/maquina/04_cuadre.csv,tipo_fila=resumen;categoria=sin_id,diferencia,-33.0,0
+embudo_inicio,354.857,resultados/maquina/03_embudo.csv,corte=total;valor=total;paso=session_start,sesiones,354857,0
+embudo_vista,75.261,resultados/maquina/03_embudo.csv,corte=total;valor=total;paso=view_item,sesiones,75261,0
+embudo_vista_pct,"21,21",resultados/maquina/03_embudo.csv,corte=total;valor=total;paso=view_item,pct_del_anterior,21.21,2
+embudo_vista_caida,279.596,resultados/maquina/03_embudo.csv,corte=total;valor=total;paso=view_item,caida_sesiones,279596,0
+embudo_carrito,14.870,resultados/maquina/03_embudo.csv,corte=total;valor=total;paso=add_to_cart,sesiones,14870,0
+embudo_carrito_pct,"19,76",resultados/maquina/03_embudo.csv,corte=total;valor=total;paso=add_to_cart,pct_del_anterior,19.76,2
+embudo_carrito_caida,60.391,resultados/maquina/03_embudo.csv,corte=total;valor=total;paso=add_to_cart,caida_sesiones,60391,0
+embudo_compra,539,resultados/maquina/03_embudo.csv,corte=total;valor=total;paso=purchase,sesiones,539,0
+embudo_compra_pct_inicio,"0,15",resultados/maquina/03_embudo.csv,corte=total;valor=total;paso=purchase,pct_del_inicio,0.15,2
+vista_pct_desktop,"21,28",resultados/maquina/03_embudo.csv,corte=dispositivo;valor=desktop;paso=view_item,pct_del_anterior,21.28,2
+vista_pct_mobile,"21,12",resultados/maquina/03_embudo.csv,corte=dispositivo;valor=mobile;paso=view_item,pct_del_anterior,21.12,2
+vista_pct_tablet,"21,04",resultados/maquina/03_embudo.csv,corte=dispositivo;valor=tablet;paso=view_item,pct_del_anterior,21.04,2
+carrito_pct_desktop,"19,64",resultados/maquina/03_embudo.csv,corte=dispositivo;valor=desktop;paso=add_to_cart,pct_del_anterior,19.64,2
+carrito_pct_mobile,"19,96",resultados/maquina/03_embudo.csv,corte=dispositivo;valor=mobile;paso=add_to_cart,pct_del_anterior,19.96,2
+carrito_pct_tablet,"19,06",resultados/maquina/03_embudo.csv,corte=dispositivo;valor=tablet;paso=add_to_cart,pct_del_anterior,19.06,2
+control_eventos,4.295.584,resultados/maquina/control_totales.csv,,eventos,4295584,0
+control_dias,92,resultados/maquina/control_totales.csv,,dias_con_datos,92,0
+cal_eventos_sin_sesion,0,resultados/maquina/01_calidad.csv,orden=13,casos,0,0
+cal_sesiones_sin_inicio,5.272,resultados/maquina/01_calidad.csv,orden=14,casos,5272,0
+cal_sesiones,360.129,resultados/maquina/01_calidad.csv,orden=14,base,360129,0
+cal_sesiones_sin_inicio_pct,"1,46",resultados/maquina/01_calidad.csv,orden=14,pct,1.46,2
+cal_tid_other,0,resultados/maquina/01_calidad.csv,orden=10,casos,0,0
+cal_tid_null,23,resultados/maquina/01_calidad.csv,orden=11,casos,23,0
+cal_sin_tid_pct,"15,92",resultados/maquina/01_calidad.csv,orden=15,pct,15.92,2
+cal_tid_repetidos,326,resultados/maquina/01_calidad.csv,orden=16,casos,326,0
+cal_tid_distintos,4.451,resultados/maquina/01_calidad.csv,orden=16,base,4451,0
+cal_sin_productos,2,resultados/maquina/01_calidad.csv,orden=17,casos,2,0
+cal_item_varios_nombres,6,resultados/maquina/01_calidad.csv,orden=24,casos,6,0
+cal_item_ids,1.375,resultados/maquina/01_calidad.csv,orden=24,base,1375,0
+cal_fuente_other_pct,"26,33",resultados/maquina/01_calidad.csv,orden=18,pct,26.33,2
+cal_medio_other_pct,"13,91",resultados/maquina/01_calidad.csv,orden=21,pct,13.91,2
+fuente_google_organic,95.775,resultados/maquina/06_fuentes.csv,fuente_adquisicion=google;medio_adquisicion=organic,ingreso,95775.0,0
+fuente_data_deleted,50.064,resultados/maquina/06_fuentes.csv,fuente_adquisicion=(data deleted);medio_adquisicion=(data deleted),ingreso,50064.0,0
+fuente_other_other,35.470,resultados/maquina/06_fuentes.csv,fuente_adquisicion=<Other>;medio_adquisicion=<Other>,ingreso,35470.0,0
+usuarios_varias_fuentes,42.260,evidencia/fuente_por_usuario.csv,,usuarios_con_varias_fuentes,42260,0
+usuarios_total,270.154,evidencia/fuente_por_usuario.csv,,usuarios,270154,0
+cuadra_diferencia,0,resultados/maquina/04_cuadre.csv,tipo_fila=resumen;categoria=cuadra,diferencia,0.0,0
+sin_items_diferencia,0,resultados/maquina/04_cuadre.csv,tipo_fila=resumen;categoria=sin_items,diferencia,0.0,0
+prod_nombres,429,evidencia/productos_resumen.csv,id=nombres,valor,429,0
+prod_nombres_varios_ids,413,evidencia/productos_resumen.csv,id=nombres_varios_ids,valor,413,0
+prod_nombres_vista_compra,388,evidencia/productos_resumen.csv,id=nombres_vista_compra,valor,388,0
+prod_nombres_solo_vista,33,evidencia/productos_resumen.csv,id=nombres_solo_vista,valor,33,0
+prod_nombres_solo_compra,8,evidencia/productos_resumen.csv,id=nombres_solo_compra,valor,8,0
+ej_fav_tee_ids,3,resultados/maquina/05_productos.csv,item_name=YouTube Women's Favorite Tee White,item_ids_distintos,3,0
+ej_fav_tee_vistas,8.261,resultados/maquina/05_productos.csv,item_name=YouTube Women's Favorite Tee White,sesiones_vista,8261,0
+ej_fav_tee_compras,5,resultados/maquina/05_productos.csv,item_name=YouTube Women's Favorite Tee White,sesiones_compra,5,0
+ej_fav_tee_tasa,"0,06",resultados/maquina/05_productos.csv,item_name=YouTube Women's Favorite Tee White,tasa_compra_pct,0.06,2
+ej_bottle_ids,2,resultados/maquina/05_productos.csv,item_name=Google Bottle Cleaner,item_ids_distintos,2,0
+ej_bottle_vistas,4.596,resultados/maquina/05_productos.csv,item_name=Google Bottle Cleaner,sesiones_vista,4596,0
+ej_bottle_compras,4,resultados/maquina/05_productos.csv,item_name=Google Bottle Cleaner,sesiones_compra,4,0
+ej_bottle_tasa,"0,07",resultados/maquina/05_productos.csv,item_name=Google Bottle Cleaner,tasa_compra_pct,0.07,2
+ej_eco_tee_ids,6,resultados/maquina/05_productos.csv,item_name=Google Land & Sea Women's Eco Tee,item_ids_distintos,6,0
+ej_eco_tee_vistas,7.073,resultados/maquina/05_productos.csv,item_name=Google Land & Sea Women's Eco Tee,sesiones_vista,7073,0
+ej_eco_tee_compras,10,resultados/maquina/05_productos.csv,item_name=Google Land & Sea Women's Eco Tee,sesiones_compra,10,0
+ej_eco_tee_tasa,"0,13",resultados/maquina/05_productos.csv,item_name=Google Land & Sea Women's Eco Tee,tasa_compra_pct,0.13,2
+ej_laptop_ids,2,resultados/maquina/05_productos.csv,item_name=Google Laptop Sleeve Charcoal,item_ids_distintos,2,0
+ej_laptop_vistas,7.840,resultados/maquina/05_productos.csv,item_name=Google Laptop Sleeve Charcoal,sesiones_vista,7840,0
+ej_laptop_compras,12,resultados/maquina/05_productos.csv,item_name=Google Laptop Sleeve Charcoal,sesiones_compra,12,0
+ej_laptop_tasa,"0,14",resultados/maquina/05_productos.csv,item_name=Google Laptop Sleeve Charcoal,tasa_compra_pct,0.14,2
+ej_journal_ids,2,resultados/maquina/05_productos.csv,item_name=Android Small Trace Journal Black,item_ids_distintos,2,0
+ej_journal_vistas,8.959,resultados/maquina/05_productos.csv,item_name=Android Small Trace Journal Black,sesiones_vista,8959,0
+ej_journal_compras,14,resultados/maquina/05_productos.csv,item_name=Android Small Trace Journal Black,sesiones_compra,14,0
+ej_journal_tasa,"0,15",resultados/maquina/05_productos.csv,item_name=Android Small Trace Journal Black,tasa_compra_pct,0.15,2
+par_charcoal_a_vista,11.681,resultados/maquina/05_productos.csv,item_name=Google F/C Long Sleeve Tee Charcoal,sesiones_vista,11681,0
+par_charcoal_a_compra,0,resultados/maquina/05_productos.csv,item_name=Google F/C Long Sleeve Tee Charcoal,sesiones_compra,0,0
+par_charcoal_b_vista,0,resultados/maquina/05_productos.csv,item_name=Google F/C Longsleeve Charcoal,sesiones_vista,0,0
+par_charcoal_b_compra,121,resultados/maquina/05_productos.csv,item_name=Google F/C Longsleeve Charcoal,sesiones_compra,121,0
+moneda_otra,0,evidencia/moneda.csv,,compras_en_otra_moneda,0,0
+moneda_compras,5.692,evidencia/moneda.csv,,compras,5692,0
+difieren_1usd,754,evidencia/cuadre_diferencias.csv,categoria=difiere;diferencia_usd=1.0,compras,754,0
+difieren_2usd,73,evidencia/cuadre_diferencias.csv,categoria=difiere;diferencia_usd=2.0,compras,73,0
+difieren_3usd,4,evidencia/cuadre_diferencias.csv,categoria=difiere;diferencia_usd=3.0,compras,4,0
+difieren_4usd,2,evidencia/cuadre_diferencias.csv,categoria=difiere;diferencia_usd=4.0,compras,2,0
+duplicadas_sin_diferencia,269,evidencia/cuadre_diferencias.csv,categoria=duplicada;diferencia_usd=0.0,compras,269,0
+sin_id_sin_diferencia,804,evidencia/cuadre_diferencias.csv,categoria=sin_id;diferencia_usd=0.0,compras,804,0

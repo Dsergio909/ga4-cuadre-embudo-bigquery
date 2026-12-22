@@ -1,0 +1,139 @@
+"""2. Lógica del SQL con los datos FICTICIOS de prueba, en DuckDB (traducido con sqlglot)."""
+import pytest
+
+import apoyo_sql
+
+# Consultas que sqlglot no logre traducir: se prueban solo en BigQuery (FASE B). Hoy: ninguna.
+SOLO_FASE_B: dict[str, str] = {}
+
+ARCHIVOS = sorted(apoyo_sql.CARPETA_SQL.glob("*.sql"))
+
+
+def test_los_datos_de_prueba_dicen_que_son_ficticios():
+    texto = apoyo_sql.EVENTOS_PRUEBA.read_text(encoding="utf-8")
+    assert "FICTICIOS" in texto[:300]
+
+
+@pytest.mark.parametrize("archivo", ARCHIVOS, ids=lambda a: a.stem)
+def test_consulta_da_lo_esperado(con, archivo):
+    if archivo.stem in SOLO_FASE_B:
+        pytest.skip(f"solo se prueba en FASE B: {SOLO_FASE_B[archivo.stem]}")
+    columnas, filas = apoyo_sql.correr(con, archivo)
+    col_esp, filas_esp = apoyo_sql.leer_esperado(archivo.stem)
+    assert columnas == col_esp
+    obtenidas = apoyo_sql.filas_canonicas(filas)
+    esperadas = apoyo_sql.filas_canonicas(filas_esp)
+    assert len(obtenidas) == len(esperadas)
+    for o, e in zip(obtenidas, esperadas):
+        assert o == e
+
+
+def test_el_comparador_si_detecta_un_cambio(con):
+    """Si cambio un número esperado, la comparación tiene que fallar (la prueba no es de adorno)."""
+    columnas, filas = apoyo_sql.correr(con, apoyo_sql.CARPETA_SQL / "04_cuadre.sql")
+    _, esperadas = apoyo_sql.leer_esperado("04_cuadre")
+    alterada = [list(f) for f in esperadas]
+    i = columnas.index("transacciones")
+    alterada[0][i] = str(int(alterada[0][i]) + 1)
+    assert apoyo_sql.filas_canonicas(filas) != apoyo_sql.filas_canonicas(alterada)
+
+
+# Casos chicos armados aquí mismo (también FICTICIOS): prueban una regla sin cambiar las respuestas
+# de pruebas_sql/esperado/, que dependen del juego completo de eventos.
+
+def evento(nombre, usuario, ts, items=(), tid=None, ingreso=None, sesion=1, fecha="20201201"):
+    return {
+        "event_date": fecha, "event_timestamp": ts, "event_name": nombre, "user_pseudo_id": usuario,
+        "event_params": [{"key": "ga_session_id", "value": {
+            "string_value": None, "int_value": sesion, "float_value": None, "double_value": None}}],
+        "device": {"category": "desktop"}, "geo": {"country": "Canada"},
+        "traffic_source": {"medium": "(none)", "source": "(direct)"},
+        "ecommerce": {"transaction_id": tid, "purchase_revenue": ingreso},
+        "items": None if items is None else [
+            {"item_id": i, "item_name": n, "quantity": 1, "item_revenue_in_usd": r} for i, n, r in items],
+        "_TABLE_SUFFIX": fecha,
+    }
+
+
+def correr_con(tmp_path, nombre_sql, eventos):
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    con =apoyo_sql.conexion_prueba(tmp_path, eventos)
+    columnas, filas = apoyo_sql.correr(con, apoyo_sql.CARPETA_SQL / f"{nombre_sql}.sql")
+    return [dict(zip(columnas, f)) for f in filas]
+
+
+def detalle_cuadre(filas):
+    return sorted((f["categoria"], f["transaction_id"], float(f["ingreso_compra"]), float(f["ingreso_items"]))
+                  for f in filas if f["tipo_fila"] == "detalle")
+
+
+def test_duplicadas_en_el_mismo_microsegundo_dan_siempre_lo_mismo(tmp_path):
+    """Dos purchase con el mismo id, momento y usuario, pero distinto ingreso. Sin desempate, cuál
+    queda como «primera» depende del orden en que se leen; con el desempate, queda la de menor ingreso."""
+    a = evento("purchase", "u1", 1606780800000000, [("X", "Taza", 50.0)], tid="T1", ingreso=50.0)
+    b = evento("purchase", "u1", 1606780800000000, [("X", "Taza", 30.0)], tid="T1", ingreso=40.0)
+    esperado = [("difiere", "T1", 40.0, 30.0), ("duplicada", "T1", 50.0, 50.0)]
+    assert detalle_cuadre(correr_con(tmp_path / "ab", "04_cuadre", [a, b])) == esperado
+    assert detalle_cuadre(correr_con(tmp_path / "ba", "04_cuadre", [b, a])) == esperado
+
+
+def test_compra_con_items_null_es_sin_productos(tmp_path):
+    """items NULL (posible en una consulta, aunque la tabla lo guarde como []) cuenta como sin productos."""
+    eventos = [
+        evento("purchase", "u1", 1606780800000000, None, tid="T1", ingreso=12.0),
+        evento("purchase", "u2", 1606780900000000, [], tid="T2", ingreso=8.0, sesion=2),
+    ]
+    cuadre = correr_con(tmp_path / "c", "04_cuadre", eventos)
+    assert detalle_cuadre(cuadre) == [("sin_items", "T1", 12.0, 0.0), ("sin_items", "T2", 8.0, 0.0)]
+    calidad = {f["orden"]: f for f in correr_con(tmp_path / "q", "01_calidad", eventos)}
+    assert (calidad[17]["casos"], calidad[17]["base"]) == (2, 2)
+
+
+def test_item_id_con_dos_nombres_se_cuenta(tmp_path):
+    """Fila 24 de 01_calidad: X trae dos nombres en 05 (se partiría en dos filas). Y trae '' y NULL,
+    que 05 junta en «(sin dato)». W cambia de nombre solo en begin_checkout, que 05 no lee."""
+    eventos = [
+        evento("view_item", "u1", 1606780800000000, [("X", "Taza", None)]),
+        evento("add_to_cart", "u1", 1606780810000000, [("X", "Taza blanca", None)]),
+        evento("view_item", "u1", 1606780820000000, [("Y", "", None), ("Y", None, None)]),
+        evento("view_item", "u1", 1606780830000000, [("Z", "Gorra", None)]),
+        evento("view_item", "u1", 1606780840000000, [("W", "Libreta", None)]),
+        evento("begin_checkout", "u1", 1606780850000000, [("W", "Libreta azul", None)]),
+    ]
+    calidad = {f["orden"]: f for f in correr_con(tmp_path, "01_calidad", eventos)}
+    assert calidad[24]["detalle"] == "item_id con más de un item_name"
+    assert (calidad[24]["casos"], calidad[24]["base"]) == (1, 4)
+    productos = correr_con(tmp_path / "p", "05_productos", eventos)
+    # 05 agrupa por nombre: los dos nombres de X son dos productos distintos, de un id cada uno
+    assert sorted((f["item_name"], f["item_ids_distintos"]) for f in productos
+                  if f["item_name"].startswith("Taza")) == [("Taza", 1), ("Taza blanca", 1)]
+
+
+def test_item_id_vacio_y_null_son_un_solo_producto_sin_dato(tmp_path):
+    """item_id NULL y '' son el mismo dato que falta: 05 los junta en «(sin dato)», que cuenta como un id."""
+    eventos = [
+        evento("view_item", "u1", 1606780800000000, [(None, "Taza", None)]),
+        evento("view_item", "u2", 1606780900000000, [("", "Taza", None)], sesion=2),
+    ]
+    productos = correr_con(tmp_path, "05_productos", eventos)
+    assert [(f["item_name"], f["item_ids_distintos"], f["sesiones_vista"]) for f in productos] == [("Taza", 1, 2)]
+    calidad = {f["orden"]: f for f in correr_con(tmp_path / "q", "01_calidad", eventos)}
+    assert (calidad[24]["casos"], calidad[24]["base"]) == (0, 1)
+
+
+def test_productos_por_nombre_limpio(tmp_path):
+    """Como en la muestra real: la vista llega con un id y la compra con otro, y un nombre trae &quot;.
+    En la misma sesión, ver con un id y comprar con otro es UNA sesión que vio y compró ese producto."""
+    eventos = [
+        evento("view_item", "u1", 1606780800000000, [("GG-1", "Botella", None)]),
+        evento("purchase", "u1", 1606780810000000, [("900", " Botella ", 10.0)], tid="T1", ingreso=10.0),
+        evento("view_item", "u2", 1606780900000000, [("GG-2", 'Sticker 4&quot;', None)], sesion=2),
+        evento("view_item", "u2", 1606780910000000, [("GG-2", 'Sticker 4"', None)], sesion=2),
+        evento("view_item", "u3", 1606781000000000, [("GG-3", "  ", None)], sesion=3),
+    ]
+    productos = {f["item_name"]: f for f in correr_con(tmp_path, "05_productos", eventos)}
+    assert set(productos) == {"Botella", 'Sticker 4"', "(sin dato)"}
+    b = productos["Botella"]
+    assert (b["item_ids_distintos"], b["sesiones_vista"], b["sesiones_compra"], float(b["tasa_compra_pct"])) == (2, 1, 1, 100.0)
+    s = productos['Sticker 4"']
+    assert (s["item_ids_distintos"], s["sesiones_vista"]) == (1, 1)

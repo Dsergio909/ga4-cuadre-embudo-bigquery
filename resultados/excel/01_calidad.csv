@@ -1,0 +1,25 @@
+﻿orden;chequeo;detalle;casos;base;pct
+1;relleno;device.category = <Other>;0;4295584;0,0
+2;relleno;device.category es NULL;0;4295584;0,0
+3;relleno;device.category vacío;0;4295584;0,0
+4;relleno;geo.country = <Other>;0;4295584;0,0
+5;relleno;geo.country es NULL;0;4295584;0,0
+6;relleno;geo.country vacío;0;4295584;0,0
+7;relleno;items.item_name = <Other>;0;3982732;0,0
+8;relleno;items.item_name es NULL;0;3982732;0,0
+9;relleno;items.item_name vacío;0;3982732;0,0
+10;relleno;ecommerce.transaction_id = <Other>;0;5692;0,0
+11;relleno;ecommerce.transaction_id es NULL;23;5692;0,4
+12;relleno;ecommerce.transaction_id vacío;0;5692;0,0
+13;sesion;eventos sin ga_session_id;0;4295584;0,0
+14;sesion;sesiones sin session_start;5272;360129;1,46
+15;compra;compras sin transaction_id;906;5692;15,92
+16;compra;transaction_id repetidos;326;4451;7,32
+17;compra;compras sin productos;2;5692;0,04
+18;relleno;traffic_source.source = <Other>;1131013;4295584;26,33
+19;relleno;traffic_source.source es NULL;0;4295584;0,0
+20;relleno;traffic_source.source vacío;0;4295584;0,0
+21;relleno;traffic_source.medium = <Other>;597482;4295584;13,91
+22;relleno;traffic_source.medium es NULL;0;4295584;0,0
+23;relleno;traffic_source.medium vacío;0;4295584;0,0
+24;producto;item_id con más de un item_name;6;1375;0,44

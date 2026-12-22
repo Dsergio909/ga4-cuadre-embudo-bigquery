@@ -1,0 +1,2025 @@
+{
+ "aviso": "DATOS FICTICIOS DE PRUEBA. Inventados a mano para probar la lógica del SQL. No son de Google ni de ninguna tienda.",
+ "forma": "Imita la forma anidada del export de GA4 a BigQuery (event_params e items como listas de registros, device, geo, traffic_source, ecommerce) y agrega la columna _TABLE_SUFFIX.",
+ "tablas": [
+  {
+   "table_id": "events_20201101",
+   "row_count": 10,
+   "size_bytes": 10000
+  },
+  {
+   "table_id": "events_20201102",
+   "row_count": 7,
+   "size_bytes": 7000
+  },
+  {
+   "table_id": "events_20201215",
+   "row_count": 9,
+   "size_bytes": 9000
+  },
+  {
+   "table_id": "events_20201218",
+   "row_count": 7,
+   "size_bytes": 7000
+  },
+  {
+   "table_id": "events_20201222",
+   "row_count": 2,
+   "size_bytes": 2000
+  },
+  {
+   "table_id": "events_20210131",
+   "row_count": 3,
+   "size_bytes": 3000
+  },
+  {
+   "table_id": "events_20210201",
+   "row_count": 3,
+   "size_bytes": 3000
+  }
+ ],
+ "eventos": [
+  {
+   "caso": "S101: compra en orden, los 7 pasos. Fuente (direct)/(none), la misma de u8: 06_fuentes tiene que contar la sesión 101 de u1 y la de u8 como dos",
+   "event_date": "20201101",
+   "event_timestamp": 1604192400000000,
+   "event_name": "session_start",
+   "user_pseudo_id": "u1",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 101,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "desktop"
+   },
+   "geo": {
+    "country": "United States"
+   },
+   "traffic_source": {
+    "medium": "(none)",
+    "source": "(direct)"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [],
+   "_TABLE_SUFFIX": "20201101"
+  },
+  {
+   "caso": "S101: compra en orden, los 7 pasos",
+   "event_date": "20201101",
+   "event_timestamp": 1604192410000000,
+   "event_name": "view_item",
+   "user_pseudo_id": "u1",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 101,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "desktop"
+   },
+   "geo": {
+    "country": "United States"
+   },
+   "traffic_source": {
+    "medium": "(none)",
+    "source": "(direct)"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [
+    {
+     "item_id": "FIC-001",
+     "item_name": "Camiseta \"ficticia\"",
+     "quantity": 1,
+     "item_revenue_in_usd": null
+    }
+   ],
+   "_TABLE_SUFFIX": "20201101"
+  },
+  {
+   "caso": "S101: compra en orden, los 7 pasos",
+   "event_date": "20201101",
+   "event_timestamp": 1604192420000000,
+   "event_name": "add_to_cart",
+   "user_pseudo_id": "u1",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 101,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "desktop"
+   },
+   "geo": {
+    "country": "United States"
+   },
+   "traffic_source": {
+    "medium": "(none)",
+    "source": "(direct)"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [
+    {
+     "item_id": "FIC-001",
+     "item_name": "Camiseta \"ficticia\"",
+     "quantity": 1,
+     "item_revenue_in_usd": null
+    }
+   ],
+   "_TABLE_SUFFIX": "20201101"
+  },
+  {
+   "caso": "S101: compra en orden, los 7 pasos",
+   "event_date": "20201101",
+   "event_timestamp": 1604192430000000,
+   "event_name": "begin_checkout",
+   "user_pseudo_id": "u1",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 101,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "desktop"
+   },
+   "geo": {
+    "country": "United States"
+   },
+   "traffic_source": {
+    "medium": "(none)",
+    "source": "(direct)"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [
+    {
+     "item_id": "FIC-001",
+     "item_name": "Camiseta \"ficticia\"",
+     "quantity": 1,
+     "item_revenue_in_usd": null
+    }
+   ],
+   "_TABLE_SUFFIX": "20201101"
+  },
+  {
+   "caso": "S101: compra en orden, los 7 pasos",
+   "event_date": "20201101",
+   "event_timestamp": 1604192440000000,
+   "event_name": "add_shipping_info",
+   "user_pseudo_id": "u1",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 101,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "desktop"
+   },
+   "geo": {
+    "country": "United States"
+   },
+   "traffic_source": {
+    "medium": "(none)",
+    "source": "(direct)"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [
+    {
+     "item_id": "FIC-001",
+     "item_name": "Camiseta \"ficticia\"",
+     "quantity": 1,
+     "item_revenue_in_usd": null
+    }
+   ],
+   "_TABLE_SUFFIX": "20201101"
+  },
+  {
+   "caso": "S101: compra en orden, los 7 pasos",
+   "event_date": "20201101",
+   "event_timestamp": 1604192450000000,
+   "event_name": "add_payment_info",
+   "user_pseudo_id": "u1",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 101,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "desktop"
+   },
+   "geo": {
+    "country": "United States"
+   },
+   "traffic_source": {
+    "medium": "(none)",
+    "source": "(direct)"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [
+    {
+     "item_id": "FIC-001",
+     "item_name": "Camiseta \"ficticia\"",
+     "quantity": 1,
+     "item_revenue_in_usd": null
+    }
+   ],
+   "_TABLE_SUFFIX": "20201101"
+  },
+  {
+   "caso": "S101: compra en orden, los 7 pasos",
+   "event_date": "20201101",
+   "event_timestamp": 1604192460000000,
+   "event_name": "purchase",
+   "user_pseudo_id": "u1",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 101,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "desktop"
+   },
+   "geo": {
+    "country": "United States"
+   },
+   "traffic_source": {
+    "medium": "(none)",
+    "source": "(direct)"
+   },
+   "ecommerce": {
+    "transaction_id": "T100",
+    "purchase_revenue": 30.0
+   },
+   "items": [
+    {
+     "item_id": "FIC-001",
+     "item_name": "Camiseta \"ficticia\"",
+     "quantity": 1,
+     "item_revenue_in_usd": 30.0
+    }
+   ],
+   "_TABLE_SUFFIX": "20201101"
+  },
+  {
+   "caso": "S801: otro usuario (u8) con el mismo ga_session_id 101 que u1; agrega al carrito ANTES de ver el producto; empieza en mobile/Canada y sigue en desktop/United States",
+   "event_date": "20201101",
+   "event_timestamp": 1604192500000000,
+   "event_name": "session_start",
+   "user_pseudo_id": "u8",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 101,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "mobile"
+   },
+   "geo": {
+    "country": "Canada"
+   },
+   "traffic_source": {
+    "medium": "(none)",
+    "source": "(direct)"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [],
+   "_TABLE_SUFFIX": "20201101"
+  },
+  {
+   "caso": "S801: otro usuario (u8) con el mismo ga_session_id 101 que u1; agrega al carrito ANTES de ver el producto; empieza en mobile/Canada y sigue en desktop/United States",
+   "event_date": "20201101",
+   "event_timestamp": 1604192510000000,
+   "event_name": "add_to_cart",
+   "user_pseudo_id": "u8",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 101,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "desktop"
+   },
+   "geo": {
+    "country": "United States"
+   },
+   "traffic_source": {
+    "medium": "(none)",
+    "source": "(direct)"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [
+    {
+     "item_id": "FIC-001",
+     "item_name": "Camiseta \"ficticia\"",
+     "quantity": 1,
+     "item_revenue_in_usd": null
+    }
+   ],
+   "_TABLE_SUFFIX": "20201101"
+  },
+  {
+   "caso": "S801: otro usuario (u8) con el mismo ga_session_id 101 que u1; agrega al carrito ANTES de ver el producto; empieza en mobile/Canada y sigue en desktop/United States",
+   "event_date": "20201101",
+   "event_timestamp": 1604192520000000,
+   "event_name": "view_item",
+   "user_pseudo_id": "u8",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 101,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "desktop"
+   },
+   "geo": {
+    "country": "United States"
+   },
+   "traffic_source": {
+    "medium": "(none)",
+    "source": "(direct)"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [
+    {
+     "item_id": "FIC-001",
+     "item_name": "Camiseta \"ficticia\"",
+     "quantity": 1,
+     "item_revenue_in_usd": null
+    }
+   ],
+   "_TABLE_SUFFIX": "20201101"
+  },
+  {
+   "caso": "S201: paga sin pasar por el carrito (no cuenta desde add_to_cart en el embudo ordenado)",
+   "event_date": "20201102",
+   "event_timestamp": 1604275300000000,
+   "event_name": "session_start",
+   "user_pseudo_id": "u2",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 201,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "mobile"
+   },
+   "geo": {
+    "country": "Canada"
+   },
+   "traffic_source": {
+    "medium": "cpc",
+    "source": "google"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [],
+   "_TABLE_SUFFIX": "20201102"
+  },
+  {
+   "caso": "S201: paga sin pasar por el carrito (no cuenta desde add_to_cart en el embudo ordenado)",
+   "event_date": "20201102",
+   "event_timestamp": 1604275310000000,
+   "event_name": "view_item",
+   "user_pseudo_id": "u2",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 201,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "mobile"
+   },
+   "geo": {
+    "country": "Canada"
+   },
+   "traffic_source": {
+    "medium": "cpc",
+    "source": "google"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [
+    {
+     "item_id": "FIC-002",
+     "item_name": "<Other>",
+     "quantity": 1,
+     "item_revenue_in_usd": null
+    }
+   ],
+   "_TABLE_SUFFIX": "20201102"
+  },
+  {
+   "caso": "S201: paga sin pasar por el carrito (no cuenta desde add_to_cart en el embudo ordenado)",
+   "event_date": "20201102",
+   "event_timestamp": 1604275320000000,
+   "event_name": "begin_checkout",
+   "user_pseudo_id": "u2",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 201,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "mobile"
+   },
+   "geo": {
+    "country": "Canada"
+   },
+   "traffic_source": {
+    "medium": "cpc",
+    "source": "google"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [
+    {
+     "item_id": "FIC-002",
+     "item_name": "<Other>",
+     "quantity": 1,
+     "item_revenue_in_usd": null
+    }
+   ],
+   "_TABLE_SUFFIX": "20201102"
+  },
+  {
+   "caso": "S201: paga sin pasar por el carrito (no cuenta desde add_to_cart en el embudo ordenado)",
+   "event_date": "20201102",
+   "event_timestamp": 1604275330000000,
+   "event_name": "add_shipping_info",
+   "user_pseudo_id": "u2",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 201,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "mobile"
+   },
+   "geo": {
+    "country": "Canada"
+   },
+   "traffic_source": {
+    "medium": "cpc",
+    "source": "google"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [
+    {
+     "item_id": "FIC-002",
+     "item_name": "<Other>",
+     "quantity": 1,
+     "item_revenue_in_usd": null
+    }
+   ],
+   "_TABLE_SUFFIX": "20201102"
+  },
+  {
+   "caso": "S201: paga sin pasar por el carrito (no cuenta desde add_to_cart en el embudo ordenado). Trae purchase_revenue 5 sin ser compra: ninguna consulta lo puede sumar como ingreso",
+   "event_date": "20201102",
+   "event_timestamp": 1604275340000000,
+   "event_name": "add_payment_info",
+   "user_pseudo_id": "u2",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 201,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "mobile"
+   },
+   "geo": {
+    "country": "Canada"
+   },
+   "traffic_source": {
+    "medium": "cpc",
+    "source": "google"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": 5.0
+   },
+   "items": [
+    {
+     "item_id": "FIC-002",
+     "item_name": "<Other>",
+     "quantity": 1,
+     "item_revenue_in_usd": null
+    }
+   ],
+   "_TABLE_SUFFIX": "20201102"
+  },
+  {
+   "caso": "S201: paga sin pasar por el carrito (no cuenta desde add_to_cart en el embudo ordenado)",
+   "event_date": "20201102",
+   "event_timestamp": 1604275350000000,
+   "event_name": "purchase",
+   "user_pseudo_id": "u2",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 201,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "mobile"
+   },
+   "geo": {
+    "country": "Canada"
+   },
+   "traffic_source": {
+    "medium": "cpc",
+    "source": "google"
+   },
+   "ecommerce": {
+    "transaction_id": "T200",
+    "purchase_revenue": 20.0
+   },
+   "items": [
+    {
+     "item_id": "FIC-002",
+     "item_name": "<Other>",
+     "quantity": 1,
+     "item_revenue_in_usd": 20.0
+    }
+   ],
+   "_TABLE_SUFFIX": "20201102"
+  },
+  {
+   "caso": "u5: evento sin ga_session_id y device.category vacío",
+   "event_date": "20201102",
+   "event_timestamp": 1604275400000000,
+   "event_name": "page_view",
+   "user_pseudo_id": "u5",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": ""
+   },
+   "geo": {
+    "country": "Canada"
+   },
+   "traffic_source": {
+    "medium": "(none)",
+    "source": ""
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [],
+   "_TABLE_SUFFIX": "20201102"
+  },
+  {
+   "caso": "S301: compra que difiere (50 contra 45) y luego el mismo transaction_id repetido, cuyos productos suman 50; país <Other>",
+   "event_date": "20201215",
+   "event_timestamp": 1607990900000000,
+   "event_name": "session_start",
+   "user_pseudo_id": "u3",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 301,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "tablet"
+   },
+   "geo": {
+    "country": "<Other>"
+   },
+   "traffic_source": {
+    "medium": "<Other>",
+    "source": "<Other>"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [],
+   "_TABLE_SUFFIX": "20201215"
+  },
+  {
+   "caso": "S301: compra que difiere (50 contra 45) y luego el mismo transaction_id repetido, cuyos productos suman 50; país <Other>",
+   "event_date": "20201215",
+   "event_timestamp": 1607990910000000,
+   "event_name": "view_item",
+   "user_pseudo_id": "u3",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 301,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "tablet"
+   },
+   "geo": {
+    "country": "<Other>"
+   },
+   "traffic_source": {
+    "medium": "<Other>",
+    "source": "<Other>"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [
+    {
+     "item_id": "FIC-001",
+     "item_name": " Camiseta &quot;ficticia&quot;  ",
+     "quantity": 1,
+     "item_revenue_in_usd": null
+    }
+   ],
+   "_TABLE_SUFFIX": "20201215"
+  },
+  {
+   "caso": "S301: compra que difiere (50 contra 45) y luego el mismo transaction_id repetido, cuyos productos suman 50; país <Other>",
+   "event_date": "20201215",
+   "event_timestamp": 1607990920000000,
+   "event_name": "add_to_cart",
+   "user_pseudo_id": "u3",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 301,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "tablet"
+   },
+   "geo": {
+    "country": "<Other>"
+   },
+   "traffic_source": {
+    "medium": "<Other>",
+    "source": "<Other>"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [
+    {
+     "item_id": "FIC-001",
+     "item_name": "Camiseta \"ficticia\"",
+     "quantity": 1,
+     "item_revenue_in_usd": null
+    }
+   ],
+   "_TABLE_SUFFIX": "20201215"
+  },
+  {
+   "caso": "S301: compra que difiere (50 contra 45) y luego el mismo transaction_id repetido, cuyos productos suman 50; país <Other>",
+   "event_date": "20201215",
+   "event_timestamp": 1607990930000000,
+   "event_name": "purchase",
+   "user_pseudo_id": "u3",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 301,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "tablet"
+   },
+   "geo": {
+    "country": "<Other>"
+   },
+   "traffic_source": {
+    "medium": "<Other>",
+    "source": "<Other>"
+   },
+   "ecommerce": {
+    "transaction_id": "T300",
+    "purchase_revenue": 50.0
+   },
+   "items": [
+    {
+     "item_id": "FIC-001",
+     "item_name": "Camiseta \"ficticia\"",
+     "quantity": 1,
+     "item_revenue_in_usd": 25.0
+    },
+    {
+     "item_id": "FIC-002",
+     "item_name": "<Other>",
+     "quantity": 1,
+     "item_revenue_in_usd": 20.0
+    }
+   ],
+   "_TABLE_SUFFIX": "20201215"
+  },
+  {
+   "caso": "S301: compra que difiere (50 contra 45) y luego el mismo transaction_id repetido, cuyos productos suman 50; país <Other>",
+   "event_date": "20201215",
+   "event_timestamp": 1607990940000000,
+   "event_name": "purchase",
+   "user_pseudo_id": "u3",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 301,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "tablet"
+   },
+   "geo": {
+    "country": "<Other>"
+   },
+   "traffic_source": {
+    "medium": "<Other>",
+    "source": "<Other>"
+   },
+   "ecommerce": {
+    "transaction_id": "T300",
+    "purchase_revenue": 50.0
+   },
+   "items": [
+    {
+     "item_id": "FIC-001",
+     "item_name": "Camiseta \"ficticia\"",
+     "quantity": 1,
+     "item_revenue_in_usd": 25.0
+    },
+    {
+     "item_id": "FIC-002",
+     "item_name": "<Other>",
+     "quantity": 1,
+     "item_revenue_in_usd": 25.0
+    }
+   ],
+   "_TABLE_SUFFIX": "20201215"
+  },
+  {
+   "caso": "S102: llega al carrito y no compra",
+   "event_date": "20201215",
+   "event_timestamp": 1607991000000000,
+   "event_name": "session_start",
+   "user_pseudo_id": "u1",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 102,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "desktop"
+   },
+   "geo": {
+    "country": "United States"
+   },
+   "traffic_source": {
+    "medium": "(none)",
+    "source": "(direct)"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [],
+   "_TABLE_SUFFIX": "20201215"
+  },
+  {
+   "caso": "S102: llega al carrito y no compra",
+   "event_date": "20201215",
+   "event_timestamp": 1607991010000000,
+   "event_name": "view_item",
+   "user_pseudo_id": "u1",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 102,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "desktop"
+   },
+   "geo": {
+    "country": "United States"
+   },
+   "traffic_source": {
+    "medium": "(none)",
+    "source": "(direct)"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [
+    {
+     "item_id": "FIC-001",
+     "item_name": "Camiseta \"ficticia\"",
+     "quantity": 1,
+     "item_revenue_in_usd": null
+    }
+   ],
+   "_TABLE_SUFFIX": "20201215"
+  },
+  {
+   "caso": "S102: llega al carrito y no compra",
+   "event_date": "20201215",
+   "event_timestamp": 1607991020000000,
+   "event_name": "add_to_cart",
+   "user_pseudo_id": "u1",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 102,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "desktop"
+   },
+   "geo": {
+    "country": "United States"
+   },
+   "traffic_source": {
+    "medium": "(none)",
+    "source": "(direct)"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [
+    {
+     "item_id": "FIC-001",
+     "item_name": "Camiseta \"ficticia\"",
+     "quantity": 1,
+     "item_revenue_in_usd": null
+    }
+   ],
+   "_TABLE_SUFFIX": "20201215"
+  },
+  {
+   "caso": "S701: sesión sin session_start (no entra al embudo). Fuente <Other> con medio NULL: separa en 01_calidad la fuente del medio y en 06_fuentes limpia solo el medio",
+   "event_date": "20201215",
+   "event_timestamp": 1607991100000000,
+   "event_name": "view_item",
+   "user_pseudo_id": "u7",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 701,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "desktop"
+   },
+   "geo": {
+    "country": "United States"
+   },
+   "traffic_source": {
+    "medium": null,
+    "source": "<Other>"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [
+    {
+     "item_id": "FIC-002",
+     "item_name": "<Other>",
+     "quantity": 1,
+     "item_revenue_in_usd": null
+    }
+   ],
+   "_TABLE_SUFFIX": "20201215"
+  },
+  {
+   "caso": "S901: compra en orden con view_item y add_to_cart en el mismo microsegundo; T900 difiere en un centavo justo (10,01 contra 10,00: en FLOAT64 la resta da 0,0099999999999998)",
+   "event_date": "20201218",
+   "event_timestamp": 1608285600000000,
+   "event_name": "session_start",
+   "user_pseudo_id": "u9",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 901,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "tablet"
+   },
+   "geo": {
+    "country": "United States"
+   },
+   "traffic_source": {
+    "medium": "organic",
+    "source": "google"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [],
+   "_TABLE_SUFFIX": "20201218"
+  },
+  {
+   "caso": "S901: compra en orden con view_item y add_to_cart en el mismo microsegundo; T900 difiere en un centavo justo (10,01 contra 10,00: en FLOAT64 la resta da 0,0099999999999998)",
+   "event_date": "20201218",
+   "event_timestamp": 1608285610000000,
+   "event_name": "view_item",
+   "user_pseudo_id": "u9",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 901,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "tablet"
+   },
+   "geo": {
+    "country": "United States"
+   },
+   "traffic_source": {
+    "medium": "organic",
+    "source": "google"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [
+    {
+     "item_id": "FIC-002",
+     "item_name": "<Other>",
+     "quantity": 1,
+     "item_revenue_in_usd": null
+    }
+   ],
+   "_TABLE_SUFFIX": "20201218"
+  },
+  {
+   "caso": "S901: compra en orden con view_item y add_to_cart en el mismo microsegundo; T900 difiere en un centavo justo (10,01 contra 10,00: en FLOAT64 la resta da 0,0099999999999998)",
+   "event_date": "20201218",
+   "event_timestamp": 1608285610000000,
+   "event_name": "add_to_cart",
+   "user_pseudo_id": "u9",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 901,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "tablet"
+   },
+   "geo": {
+    "country": "United States"
+   },
+   "traffic_source": {
+    "medium": "organic",
+    "source": "google"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [
+    {
+     "item_id": "FIC-002",
+     "item_name": "<Other>",
+     "quantity": 1,
+     "item_revenue_in_usd": null
+    }
+   ],
+   "_TABLE_SUFFIX": "20201218"
+  },
+  {
+   "caso": "S901: compra en orden con view_item y add_to_cart en el mismo microsegundo; T900 difiere en un centavo justo (10,01 contra 10,00: en FLOAT64 la resta da 0,0099999999999998)",
+   "event_date": "20201218",
+   "event_timestamp": 1608285620000000,
+   "event_name": "begin_checkout",
+   "user_pseudo_id": "u9",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 901,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "tablet"
+   },
+   "geo": {
+    "country": "United States"
+   },
+   "traffic_source": {
+    "medium": "organic",
+    "source": "google"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [
+    {
+     "item_id": "FIC-002",
+     "item_name": "<Other>",
+     "quantity": 1,
+     "item_revenue_in_usd": null
+    }
+   ],
+   "_TABLE_SUFFIX": "20201218"
+  },
+  {
+   "caso": "S901: compra en orden con view_item y add_to_cart en el mismo microsegundo; T900 difiere en un centavo justo (10,01 contra 10,00: en FLOAT64 la resta da 0,0099999999999998)",
+   "event_date": "20201218",
+   "event_timestamp": 1608285630000000,
+   "event_name": "add_shipping_info",
+   "user_pseudo_id": "u9",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 901,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "tablet"
+   },
+   "geo": {
+    "country": "United States"
+   },
+   "traffic_source": {
+    "medium": "organic",
+    "source": "google"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [
+    {
+     "item_id": "FIC-002",
+     "item_name": "<Other>",
+     "quantity": 1,
+     "item_revenue_in_usd": null
+    }
+   ],
+   "_TABLE_SUFFIX": "20201218"
+  },
+  {
+   "caso": "S901: compra en orden con view_item y add_to_cart en el mismo microsegundo; T900 difiere en un centavo justo (10,01 contra 10,00: en FLOAT64 la resta da 0,0099999999999998)",
+   "event_date": "20201218",
+   "event_timestamp": 1608285640000000,
+   "event_name": "add_payment_info",
+   "user_pseudo_id": "u9",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 901,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "tablet"
+   },
+   "geo": {
+    "country": "United States"
+   },
+   "traffic_source": {
+    "medium": "organic",
+    "source": "google"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [
+    {
+     "item_id": "FIC-002",
+     "item_name": "<Other>",
+     "quantity": 1,
+     "item_revenue_in_usd": null
+    }
+   ],
+   "_TABLE_SUFFIX": "20201218"
+  },
+  {
+   "caso": "S901: compra en orden con view_item y add_to_cart en el mismo microsegundo; T900 difiere en un centavo justo (10,01 contra 10,00: en FLOAT64 la resta da 0,0099999999999998)",
+   "event_date": "20201218",
+   "event_timestamp": 1608285650000000,
+   "event_name": "purchase",
+   "user_pseudo_id": "u9",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 901,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "tablet"
+   },
+   "geo": {
+    "country": "United States"
+   },
+   "traffic_source": {
+    "medium": "organic",
+    "source": "google"
+   },
+   "ecommerce": {
+    "transaction_id": "T900",
+    "purchase_revenue": 10.01
+   },
+   "items": [
+    {
+     "item_id": "FIC-002",
+     "item_name": "<Other>",
+     "quantity": 1,
+     "item_revenue_in_usd": 10.0
+    }
+   ],
+   "_TABLE_SUFFIX": "20201218"
+  },
+  {
+   "caso": "S902: compra T901 cuyo ingreso (0,8) y la suma de sus productos (0,7 + 0,1) difieren solo por redondeo de FLOAT64: cuadra. Siete días después del 15-dic",
+   "event_date": "20201222",
+   "event_timestamp": 1608631200000000,
+   "event_name": "session_start",
+   "user_pseudo_id": "u9",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 902,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "tablet"
+   },
+   "geo": {
+    "country": "United States"
+   },
+   "traffic_source": {
+    "medium": "organic",
+    "source": "google"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [],
+   "_TABLE_SUFFIX": "20201222"
+  },
+  {
+   "caso": "S902: compra T901 cuyo ingreso (0,8) y la suma de sus productos (0,7 + 0,1) difieren solo por redondeo de FLOAT64: cuadra. Siete días después del 15-dic",
+   "event_date": "20201222",
+   "event_timestamp": 1608631210000000,
+   "event_name": "purchase",
+   "user_pseudo_id": "u9",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 902,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "tablet"
+   },
+   "geo": {
+    "country": "United States"
+   },
+   "traffic_source": {
+    "medium": "organic",
+    "source": "google"
+   },
+   "ecommerce": {
+    "transaction_id": "T901",
+    "purchase_revenue": 0.8
+   },
+   "items": [
+    {
+     "item_id": "FIC-001-B",
+     "item_name": "Camiseta \"ficticia\"",
+     "quantity": 1,
+     "item_revenue_in_usd": 0.7
+    },
+    {
+     "item_id": "FIC-002",
+     "item_name": "<Other>",
+     "quantity": 1,
+     "item_revenue_in_usd": 0.1
+    }
+   ],
+   "_TABLE_SUFFIX": "20201222"
+  },
+  {
+   "caso": "S401: compra sin transaction_id y compra sin productos; país NULL",
+   "event_date": "20210131",
+   "event_timestamp": 1612052000000000,
+   "event_name": "session_start",
+   "user_pseudo_id": "u4",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 401,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "desktop"
+   },
+   "geo": {
+    "country": null
+   },
+   "traffic_source": {
+    "medium": null,
+    "source": null
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [],
+   "_TABLE_SUFFIX": "20210131"
+  },
+  {
+   "caso": "S401: compra sin transaction_id y compra sin productos; país NULL",
+   "event_date": "20210131",
+   "event_timestamp": 1612052010000000,
+   "event_name": "purchase",
+   "user_pseudo_id": "u4",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 401,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "desktop"
+   },
+   "geo": {
+    "country": null
+   },
+   "traffic_source": {
+    "medium": null,
+    "source": null
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": 15.0
+   },
+   "items": [
+    {
+     "item_id": "FIC-003",
+     "item_name": "",
+     "quantity": 1,
+     "item_revenue_in_usd": 15.0
+    }
+   ],
+   "_TABLE_SUFFIX": "20210131"
+  },
+  {
+   "caso": "S401: compra sin transaction_id y compra sin productos; país NULL",
+   "event_date": "20210131",
+   "event_timestamp": 1612052020000000,
+   "event_name": "purchase",
+   "user_pseudo_id": "u4",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 401,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "desktop"
+   },
+   "geo": {
+    "country": null
+   },
+   "traffic_source": {
+    "medium": null,
+    "source": null
+   },
+   "ecommerce": {
+    "transaction_id": "T400",
+    "purchase_revenue": 12.0
+   },
+   "items": [],
+   "_TABLE_SUFFIX": "20210131"
+  },
+  {
+   "caso": "S601: fuera del rango de fechas (1-feb-2021): no debe contar en nada",
+   "event_date": "20210201",
+   "event_timestamp": 1612138500000000,
+   "event_name": "session_start",
+   "user_pseudo_id": "u6",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 601,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "mobile"
+   },
+   "geo": {
+    "country": "Canada"
+   },
+   "traffic_source": {
+    "medium": "organic",
+    "source": "google"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [],
+   "_TABLE_SUFFIX": "20210201"
+  },
+  {
+   "caso": "S601: fuera del rango de fechas (1-feb-2021): no debe contar en nada",
+   "event_date": "20210201",
+   "event_timestamp": 1612138510000000,
+   "event_name": "view_item",
+   "user_pseudo_id": "u6",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 601,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "mobile"
+   },
+   "geo": {
+    "country": "Canada"
+   },
+   "traffic_source": {
+    "medium": "organic",
+    "source": "google"
+   },
+   "ecommerce": {
+    "transaction_id": null,
+    "purchase_revenue": null
+   },
+   "items": [
+    {
+     "item_id": "FIC-001",
+     "item_name": "Camiseta \"ficticia\"",
+     "quantity": 1,
+     "item_revenue_in_usd": null
+    }
+   ],
+   "_TABLE_SUFFIX": "20210201"
+  },
+  {
+   "caso": "S601: fuera del rango de fechas (1-feb-2021): no debe contar en nada",
+   "event_date": "20210201",
+   "event_timestamp": 1612138520000000,
+   "event_name": "purchase",
+   "user_pseudo_id": "u6",
+   "event_params": [
+    {
+     "key": "page_title",
+     "value": {
+      "string_value": "Página ficticia",
+      "int_value": null,
+      "float_value": null,
+      "double_value": null
+     }
+    },
+    {
+     "key": "ga_session_id",
+     "value": {
+      "string_value": null,
+      "int_value": 601,
+      "float_value": null,
+      "double_value": null
+     }
+    }
+   ],
+   "device": {
+    "category": "mobile"
+   },
+   "geo": {
+    "country": "Canada"
+   },
+   "traffic_source": {
+    "medium": "organic",
+    "source": "google"
+   },
+   "ecommerce": {
+    "transaction_id": "T600",
+    "purchase_revenue": 99.0
+   },
+   "items": [
+    {
+     "item_id": "FIC-001",
+     "item_name": "Camiseta \"ficticia\"",
+     "quantity": 1,
+     "item_revenue_in_usd": 99.0
+    }
+   ],
+   "_TABLE_SUFFIX": "20210201"
+  }
+ ]
+}

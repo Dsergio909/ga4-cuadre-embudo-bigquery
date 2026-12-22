@@ -1,0 +1,8 @@
+fuente_adquisicion,medio_adquisicion,usuarios,sesiones,compras,ingreso,por_que
+<Other>,<Other>,1,1,2,100.00,"u3 (sesión 301, T300 dos veces de 50 = 100). <Other> se deja tal cual"
+(direct),(none),2,3,1,30.00,"u1 (sesiones 101 y 102: la fuente de la primera visita sigue en la segunda) y u8 (su propia sesión 101): 3 sesiones, porque la sesión es usuario + ga_session_id. Si se contara solo ga_session_id, darían 2. T100 de 30"
+(sin dato),(sin dato),1,1,2,27.00,"u4 trae fuente y medio NULL: sesión 401, compra sin id de 15 + T400 de 12 = 27"
+google,cpc,1,1,1,20.00,"u2, sesión 201, T200 de 20. Su add_payment_info trae purchase_revenue 5 sin ser compra y no se suma"
+google,organic,1,2,2,10.81,"u9 (901 y 902): T900 10.01 + T901 0.8 = 10.81. u6 también es google/organic, pero su compra de 99 es del 1-feb y no entra"
+<Other>,(sin dato),1,1,0,0.00,"u7 (sesión 701, sin compras): fuente <Other> y medio NULL; solo el medio pasa a (sin dato)"
+(sin dato),(none),1,0,0,0.00,"u5: fuente vacía pasa a (sin dato) y el medio (none) se queda; sin ga_session_id, 0 sesiones. Si la fuente y el medio se limpiaran juntos, caería con u4"

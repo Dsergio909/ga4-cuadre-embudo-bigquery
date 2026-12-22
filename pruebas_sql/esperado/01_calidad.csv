@@ -1,0 +1,25 @@
+orden,chequeo,detalle,casos,base,pct,por_que
+1,relleno,device.category = <Other>,0,38,0.00,Ningún evento trae <Other> en dispositivo. Base: 38 eventos en rango (41 menos los 3 del 1-feb)
+2,relleno,device.category es NULL,0,38,0.00,Ninguno trae NULL
+3,relleno,device.category vacío,1,38,2.63,El page_view de u5. 1/38 = 2.63 %
+4,relleno,geo.country = <Other>,5,38,13.16,Los 5 eventos de la sesión 301. 5/38 = 13.16 %
+5,relleno,geo.country es NULL,3,38,7.89,Los 3 eventos de la sesión 401. 3/38 = 7.89 %
+6,relleno,geo.country vacío,0,38,0.00,Ninguno
+7,relleno,items.item_name = <Other>,15,31,48.39,"El producto B se llama <Other>: 5 eventos de 201, 2 compras de 301, 1 vista de 701, 6 eventos de 901 y 1 producto de la compra de 902 = 15. Base: 31 filas de productos en rango (6 de 101 + 5 de 201 + 2+4 de 301 + 2 de 102 + 1 de 701 + 1 de 401 + 2 de u8 + 6 de 901 + 2 de 902)"
+8,relleno,items.item_name es NULL,0,31,0.00,Ninguno
+9,relleno,items.item_name vacío,1,31,3.23,El producto C (nombre vacío) en la compra sin transaction_id. 1/31 = 3.23 %
+10,relleno,ecommerce.transaction_id = <Other>,0,8,0.00,Base: 8 compras en rango (T100; T200; T300 dos veces; sin id; T400; T900; T901)
+11,relleno,ecommerce.transaction_id es NULL,1,8,12.50,La compra de 15 USD de la sesión 401
+12,relleno,ecommerce.transaction_id vacío,0,8,0.00,Ninguna
+13,sesion,eventos sin ga_session_id,1,38,2.63,El page_view de u5
+14,sesion,sesiones sin session_start,1,9,11.11,"Sesiones con ga_session_id: 101 de u1, 101 de u8 (es otra sesión: otro usuario), 201, 301, 102, 701, 901, 902 y 401 = 9. La 701 no tiene session_start"
+15,compra,compras sin transaction_id,1,8,12.50,La de la sesión 401 con id NULL
+16,compra,transaction_id repetidos,1,6,16.67,"Ids distintos: T100, T200, T300, T400, T900, T901 = 6. Solo T300 se repite"
+17,compra,compras sin productos,1,8,12.50,T400 no trae items
+18,relleno,traffic_source.source = <Other>,6,38,15.79,"u3 (5 eventos de la sesión 301) y u7 (1 vista de la 701) llegaron con fuente <Other>: 6/38 = 15.79 %. Si la consulta mirara el medio, daría 5"
+19,relleno,traffic_source.source es NULL,3,38,7.89,Los 3 eventos de u4 (sesión 401). 3/38 = 7.89 %
+20,relleno,traffic_source.source vacío,1,38,2.63,El page_view de u5. 1/38 = 2.63 %
+21,relleno,traffic_source.medium = <Other>,5,38,13.16,"Solo los 5 eventos de u3: u7 trae fuente <Other> pero medio NULL. 5/38 = 13.16 %. Si la consulta mirara la fuente, daría 6"
+22,relleno,traffic_source.medium es NULL,4,38,10.53,"Los 3 eventos de u4 más la vista de u7 (fuente <Other>, medio NULL): 4/38 = 10.53 %. Si la consulta mirara la fuente, daría 3"
+23,relleno,traffic_source.medium vacío,0,38,0.00,"u5 trae fuente vacía pero medio (none): el medio vacío no tiene ningún caso. Si la consulta mirara la fuente en vez del medio, daría 1"
+24,producto,item_id con más de un item_name,1,4,25.00,"Productos vistos, al carrito o comprados con sesión: FIC-001, FIC-001-B (la camiseta en la compra de 902), FIC-002 (siempre <Other>) y FIC-003 (nombre vacío, que es (sin dato)) = 4. FIC-001 trae dos nombres: Camiseta ""ficticia"" y, en la vista de 301, el mismo con &quot; y espacios. 1/4 = 25.00 %. 05 ya no se parte por eso: agrupa por el nombre limpio"

@@ -1,0 +1,764 @@
+valor,paso,sesiones
+United States,session_start,155829
+India,session_start,33250
+United States,view_item,33106
+Canada,session_start,26419
+United Kingdom,session_start,11153
+India,view_item,7075
+France,session_start,7054
+United States,add_to_cart,6603
+Spain,session_start,6588
+Germany,session_start,6298
+China,session_start,6156
+Taiwan,session_start,5978
+Canada,view_item,5733
+Italy,session_start,4935
+Japan,session_start,4676
+Singapore,session_start,4655
+South Korea,session_start,4466
+Netherlands,session_start,4020
+Turkey,session_start,3588
+Brazil,session_start,3556
+Australia,session_start,3277
+Indonesia,session_start,3183
+Poland,session_start,3102
+Mexico,session_start,2991
+(not set),session_start,2840
+United Kingdom,view_item,2351
+Russia,session_start,2309
+United States,begin_checkout,2304
+Hong Kong,session_start,2177
+Ireland,session_start,2115
+Sweden,session_start,1944
+Switzerland,session_start,1886
+Malaysia,session_start,1840
+Philippines,session_start,1722
+Colombia,session_start,1676
+Peru,session_start,1663
+Israel,session_start,1659
+Thailand,session_start,1563
+Pakistan,session_start,1553
+Portugal,session_start,1537
+Vietnam,session_start,1514
+Belgium,session_start,1476
+France,view_item,1461
+Spain,view_item,1360
+India,add_to_cart,1354
+China,view_item,1318
+Greece,session_start,1311
+Ukraine,session_start,1301
+Taiwan,view_item,1283
+Germany,view_item,1221
+Canada,add_to_cart,1159
+United Arab Emirates,session_start,1130
+Italy,view_item,1092
+Singapore,view_item,1013
+Japan,view_item,997
+Denmark,session_start,987
+Austria,session_start,944
+Czechia,session_start,932
+South Korea,view_item,905
+Romania,session_start,904
+Argentina,session_start,887
+Netherlands,view_item,857
+Saudi Arabia,session_start,758
+Turkey,view_item,744
+Egypt,session_start,740
+Bangladesh,session_start,723
+Brazil,view_item,712
+Australia,view_item,701
+Mexico,view_item,660
+Chile,session_start,647
+Poland,view_item,644
+Indonesia,view_item,634
+South Africa,session_start,611
+Sri Lanka,session_start,609
+(not set),view_item,598
+Finland,session_start,569
+United States,add_shipping_info,552
+Norway,session_start,548
+Russia,view_item,529
+Hungary,session_start,527
+Morocco,session_start,519
+Nigeria,session_start,508
+Hong Kong,view_item,494
+Ireland,view_item,491
+India,begin_checkout,462
+United Kingdom,add_to_cart,459
+New Zealand,session_start,450
+Slovakia,session_start,450
+Croatia,session_start,441
+Sweden,view_item,433
+Canada,begin_checkout,428
+Switzerland,view_item,397
+Bulgaria,session_start,394
+Philippines,view_item,373
+Malaysia,view_item,372
+Peru,view_item,369
+United States,add_payment_info,351
+Colombia,view_item,347
+Vietnam,view_item,341
+Lithuania,session_start,337
+Thailand,view_item,323
+Pakistan,view_item,307
+Belgium,view_item,306
+Israel,view_item,304
+Ecuador,session_start,302
+Greece,view_item,291
+Portugal,view_item,290
+France,add_to_cart,288
+Serbia,session_start,285
+Slovenia,session_start,282
+Spain,add_to_cart,278
+China,add_to_cart,275
+United States,purchase,256
+Taiwan,add_to_cart,254
+Ukraine,view_item,251
+Puerto Rico,session_start,248
+Iraq,session_start,239
+Germany,add_to_cart,230
+Denmark,view_item,229
+Austria,view_item,228
+Kenya,session_start,219
+Algeria,session_start,218
+United Arab Emirates,view_item,217
+Dominican Republic,session_start,214
+Italy,add_to_cart,207
+Jordan,session_start,203
+Kuwait,session_start,203
+Kazakhstan,session_start,201
+Romania,view_item,192
+Singapore,add_to_cart,191
+Japan,add_to_cart,190
+Argentina,view_item,188
+Czechia,view_item,186
+South Korea,add_to_cart,184
+Tunisia,session_start,181
+Uruguay,session_start,172
+Costa Rica,session_start,166
+Netherlands,add_to_cart,164
+North Macedonia,session_start,162
+United Kingdom,begin_checkout,161
+Georgia,session_start,155
+Belarus,session_start,154
+Saudi Arabia,view_item,154
+Egypt,view_item,153
+Latvia,session_start,153
+Bangladesh,view_item,150
+Brazil,add_to_cart,150
+Nepal,session_start,150
+El Salvador,session_start,146
+Palestine,session_start,146
+Cambodia,session_start,144
+Venezuela,session_start,142
+Azerbaijan,session_start,141
+Poland,add_to_cart,141
+Qatar,session_start,140
+Guatemala,session_start,137
+Sri Lanka,view_item,136
+Turkey,add_to_cart,136
+Australia,add_to_cart,135
+Lebanon,session_start,135
+Mexico,add_to_cart,135
+Chile,view_item,133
+Finland,view_item,126
+Myanmar (Burma),session_start,126
+Cyprus,session_start,122
+South Africa,view_item,122
+Hungary,view_item,120
+Estonia,session_start,117
+India,add_shipping_info,111
+Jamaica,session_start,110
+New Zealand,view_item,109
+Norway,view_item,109
+(not set),add_to_cart,107
+Spain,begin_checkout,107
+Indonesia,add_to_cart,105
+Iceland,session_start,103
+Nigeria,view_item,102
+Albania,session_start,99
+Morocco,view_item,98
+France,begin_checkout,96
+Panama,session_start,96
+Ireland,add_to_cart,95
+Mongolia,session_start,94
+Malaysia,add_to_cart,91
+Russia,add_to_cart,91
+Bolivia,session_start,90
+Bulgaria,view_item,90
+Croatia,view_item,88
+Macao,session_start,88
+Armenia,session_start,87
+China,begin_checkout,87
+Germany,begin_checkout,86
+Hong Kong,add_to_cart,86
+Taiwan,begin_checkout,86
+Canada,add_shipping_info,82
+Bahamas,session_start,81
+Oman,session_start,81
+Slovakia,view_item,81
+Sweden,add_to_cart,81
+Bosnia & Herzegovina,session_start,80
+Colombia,add_to_cart,77
+Switzerland,add_to_cart,75
+Ghana,session_start,74
+Luxembourg,session_start,74
+Italy,begin_checkout,73
+Bahrain,session_start,72
+Peru,add_to_cart,72
+Belgium,add_to_cart,71
+Kosovo,session_start,71
+Paraguay,session_start,71
+Trinidad & Tobago,session_start,71
+Malta,session_start,70
+Japan,begin_checkout,68
+Lithuania,view_item,68
+Poland,begin_checkout,68
+South Korea,begin_checkout,68
+Honduras,session_start,67
+India,add_payment_info,67
+Philippines,add_to_cart,67
+Singapore,begin_checkout,67
+Ecuador,view_item,65
+Iraq,view_item,64
+Serbia,view_item,64
+Greece,add_to_cart,62
+Brazil,begin_checkout,61
+Algeria,view_item,60
+Canada,add_payment_info,60
+Slovenia,view_item,60
+Israel,add_to_cart,59
+Denmark,add_to_cart,58
+Ukraine,add_to_cart,57
+Thailand,add_to_cart,56
+Vietnam,add_to_cart,56
+Dominican Republic,view_item,54
+Netherlands,begin_checkout,53
+Portugal,add_to_cart,52
+Australia,begin_checkout,50
+India,purchase,50
+Argentina,add_to_cart,48
+Czechia,add_to_cart,48
+Pakistan,add_to_cart,47
+Cambodia,view_item,46
+Kenya,view_item,46
+Turkey,begin_checkout,46
+Guatemala,view_item,45
+Kuwait,view_item,45
+Austria,add_to_cart,44
+Tunisia,view_item,44
+Uruguay,view_item,44
+Bangladesh,add_to_cart,41
+Puerto Rico,view_item,41
+Kazakhstan,view_item,39
+Mexico,begin_checkout,39
+Sri Lanka,add_to_cart,38
+Canada,purchase,37
+(not set),begin_checkout,35
+Jordan,view_item,35
+Costa Rica,view_item,34
+Indonesia,begin_checkout,34
+Ireland,begin_checkout,34
+Palestine,view_item,34
+Belarus,view_item,33
+El Salvador,view_item,33
+United Arab Emirates,add_to_cart,33
+United Kingdom,add_shipping_info,33
+Peru,begin_checkout,32
+Qatar,view_item,32
+Azerbaijan,view_item,31
+Norway,add_to_cart,31
+Saudi Arabia,add_to_cart,31
+Sweden,begin_checkout,31
+Hong Kong,begin_checkout,30
+Finland,add_to_cart,29
+Romania,add_to_cart,29
+Switzerland,begin_checkout,29
+Georgia,view_item,28
+Iceland,view_item,28
+North Macedonia,view_item,28
+Colombia,begin_checkout,27
+Nepal,view_item,27
+Philippines,begin_checkout,27
+Armenia,view_item,26
+Panama,view_item,26
+Russia,begin_checkout,26
+Thailand,begin_checkout,26
+Czechia,begin_checkout,25
+Egypt,add_to_cart,25
+Latvia,view_item,25
+Malaysia,begin_checkout,25
+Spain,add_shipping_info,25
+Belgium,begin_checkout,24
+China,add_shipping_info,24
+France,add_shipping_info,24
+Morocco,add_to_cart,24
+Myanmar (Burma),view_item,24
+United Kingdom,add_payment_info,24
+Chile,add_to_cart,23
+Hungary,add_to_cart,23
+Jamaica,view_item,23
+Cyprus,view_item,22
+Estonia,view_item,22
+South Korea,add_shipping_info,22
+Luxembourg,view_item,21
+South Africa,add_to_cart,21
+Venezuela,view_item,21
+Mongolia,view_item,20
+New Zealand,add_to_cart,20
+Albania,view_item,19
+Bahrain,view_item,19
+Greece,begin_checkout,19
+Austria,begin_checkout,18
+Denmark,begin_checkout,18
+Israel,begin_checkout,18
+Lebanon,view_item,18
+Malta,view_item,18
+Pakistan,begin_checkout,18
+Taiwan,add_shipping_info,18
+Algeria,add_to_cart,17
+Brazil,add_shipping_info,17
+Ghana,view_item,17
+Ukraine,begin_checkout,17
+United Kingdom,purchase,17
+Bahamas,view_item,16
+Dominican Republic,add_to_cart,16
+Germany,add_shipping_info,16
+Japan,add_shipping_info,16
+Kosovo,view_item,16
+Bolivia,view_item,15
+Bulgaria,add_to_cart,15
+Croatia,add_to_cart,15
+France,add_payment_info,15
+Honduras,view_item,15
+Iraq,add_to_cart,15
+Singapore,add_shipping_info,15
+Spain,add_payment_info,15
+Uruguay,add_to_cart,15
+Vietnam,begin_checkout,15
+Bangladesh,begin_checkout,14
+Italy,add_shipping_info,14
+Macao,view_item,14
+Portugal,begin_checkout,14
+(not set),add_shipping_info,13
+Argentina,begin_checkout,13
+Nigeria,add_to_cart,13
+Poland,add_shipping_info,13
+Slovenia,add_to_cart,13
+Australia,add_shipping_info,12
+France,purchase,12
+Germany,add_payment_info,12
+Japan,add_payment_info,12
+Netherlands,add_shipping_info,12
+Norway,begin_checkout,12
+Taiwan,add_payment_info,12
+United Arab Emirates,begin_checkout,12
+Bosnia & Herzegovina,view_item,11
+Guatemala,add_to_cart,11
+Mexico,add_shipping_info,11
+Paraguay,view_item,11
+Serbia,add_to_cart,11
+Slovakia,add_to_cart,11
+South Korea,add_payment_info,11
+Brazil,add_payment_info,10
+Ecuador,add_to_cart,10
+Hong Kong,add_shipping_info,10
+Japan,purchase,10
+Luxembourg,add_to_cart,10
+Oman,view_item,10
+Puerto Rico,add_to_cart,10
+Spain,purchase,10
+Trinidad & Tobago,view_item,10
+Tunisia,add_to_cart,10
+Chile,begin_checkout,9
+Croatia,begin_checkout,9
+Finland,begin_checkout,9
+Kazakhstan,add_to_cart,9
+Kuwait,add_to_cart,9
+Romania,begin_checkout,9
+Singapore,add_payment_info,9
+Sri Lanka,begin_checkout,9
+Taiwan,purchase,9
+Algeria,begin_checkout,8
+Azerbaijan,add_to_cart,8
+Belarus,add_to_cart,8
+Brazil,purchase,8
+China,add_payment_info,8
+Egypt,begin_checkout,8
+El Salvador,add_to_cart,8
+Lithuania,add_to_cart,8
+Russia,add_shipping_info,8
+Saudi Arabia,begin_checkout,8
+China,purchase,7
+Costa Rica,add_to_cart,7
+Cyprus,add_to_cart,7
+Czechia,add_shipping_info,7
+Iceland,add_to_cart,7
+Indonesia,add_shipping_info,7
+Palestine,add_to_cart,7
+Poland,add_payment_info,7
+Russia,add_payment_info,7
+South Africa,begin_checkout,7
+Sweden,add_shipping_info,7
+Turkey,add_shipping_info,7
+Uruguay,begin_checkout,7
+(not set),add_payment_info,6
+Australia,add_payment_info,6
+Czechia,add_payment_info,6
+Denmark,add_shipping_info,6
+Denmark,add_payment_info,6
+Germany,purchase,6
+Italy,add_payment_info,6
+Mexico,add_payment_info,6
+Mexico,purchase,6
+Netherlands,add_payment_info,6
+Netherlands,purchase,6
+New Zealand,begin_checkout,6
+North Macedonia,add_to_cart,6
+Panama,add_to_cart,6
+Qatar,add_to_cart,6
+Russia,purchase,6
+Serbia,begin_checkout,6
+Singapore,purchase,6
+South Korea,purchase,6
+Sweden,add_payment_info,6
+Thailand,add_shipping_info,6
+Bahrain,add_to_cart,5
+Belgium,add_shipping_info,5
+Bulgaria,begin_checkout,5
+Greece,add_shipping_info,5
+Hong Kong,add_payment_info,5
+Hungary,begin_checkout,5
+Iraq,begin_checkout,5
+Ireland,add_shipping_info,5
+Jordan,add_to_cart,5
+Luxembourg,begin_checkout,5
+Malaysia,add_shipping_info,5
+Mongolia,add_to_cart,5
+Nigeria,begin_checkout,5
+Philippines,add_shipping_info,5
+Slovenia,begin_checkout,5
+Switzerland,add_shipping_info,5
+Thailand,add_payment_info,5
+(not set),purchase,4
+Albania,add_to_cart,4
+Algeria,add_shipping_info,4
+Algeria,add_payment_info,4
+Austria,add_shipping_info,4
+Austria,add_payment_info,4
+Bangladesh,add_shipping_info,4
+Belarus,begin_checkout,4
+Bolivia,add_to_cart,4
+Colombia,add_shipping_info,4
+Colombia,add_payment_info,4
+Costa Rica,begin_checkout,4
+Denmark,purchase,4
+Dominican Republic,begin_checkout,4
+Georgia,add_to_cart,4
+Ghana,add_to_cart,4
+Greece,add_payment_info,4
+Hong Kong,purchase,4
+Indonesia,add_payment_info,4
+Indonesia,purchase,4
+Kuwait,begin_checkout,4
+Malaysia,add_payment_info,4
+Palestine,begin_checkout,4
+Paraguay,add_to_cart,4
+Peru,add_shipping_info,4
+Peru,add_payment_info,4
+Philippines,add_payment_info,4
+Puerto Rico,begin_checkout,4
+Sweden,purchase,4
+Thailand,purchase,4
+Tunisia,begin_checkout,4
+Turkey,add_payment_info,4
+Vietnam,add_shipping_info,4
+Albania,begin_checkout,3
+Argentina,add_shipping_info,3
+Australia,purchase,3
+Bahamas,add_to_cart,3
+Belgium,add_payment_info,3
+Bosnia & Herzegovina,add_to_cart,3
+Cambodia,add_to_cart,3
+Chile,add_shipping_info,3
+Colombia,purchase,3
+Czechia,purchase,3
+Ecuador,begin_checkout,3
+Finland,add_shipping_info,3
+Greece,purchase,3
+Guatemala,begin_checkout,3
+Ireland,add_payment_info,3
+Ireland,purchase,3
+Italy,purchase,3
+Jamaica,add_to_cart,3
+Kenya,add_to_cart,3
+Latvia,add_to_cart,3
+Macao,add_to_cart,3
+Malta,add_to_cart,3
+Morocco,begin_checkout,3
+Nepal,add_to_cart,3
+North Macedonia,begin_checkout,3
+Oman,add_to_cart,3
+Poland,purchase,3
+Portugal,add_shipping_info,3
+Serbia,add_shipping_info,3
+Serbia,add_payment_info,3
+Switzerland,add_payment_info,3
+Turkey,purchase,3
+Ukraine,add_shipping_info,3
+United Arab Emirates,add_shipping_info,3
+Vietnam,add_payment_info,3
+Vietnam,purchase,3
+Albania,add_shipping_info,2
+Argentina,add_payment_info,2
+Argentina,purchase,2
+Armenia,add_to_cart,2
+Armenia,begin_checkout,2
+Austria,purchase,2
+Bahamas,begin_checkout,2
+Bangladesh,add_payment_info,2
+Belgium,purchase,2
+Bolivia,begin_checkout,2
+Bosnia & Herzegovina,begin_checkout,2
+Bulgaria,add_shipping_info,2
+Bulgaria,add_payment_info,2
+Cambodia,begin_checkout,2
+Croatia,add_shipping_info,2
+Cyprus,begin_checkout,2
+El Salvador,begin_checkout,2
+Estonia,add_to_cart,2
+Finland,add_payment_info,2
+Finland,purchase,2
+Ghana,begin_checkout,2
+Kazakhstan,begin_checkout,2
+Kuwait,add_shipping_info,2
+Lithuania,begin_checkout,2
+Malaysia,purchase,2
+Malta,begin_checkout,2
+Peru,purchase,2
+Philippines,purchase,2
+Portugal,add_payment_info,2
+Portugal,purchase,2
+Puerto Rico,add_shipping_info,2
+Slovenia,add_shipping_info,2
+Slovenia,add_payment_info,2
+Sri Lanka,add_shipping_info,2
+Sri Lanka,add_payment_info,2
+Sri Lanka,purchase,2
+Switzerland,purchase,2
+Venezuela,add_to_cart,2
+Albania,add_payment_info,1
+Algeria,purchase,1
+Armenia,add_shipping_info,1
+Armenia,add_payment_info,1
+Azerbaijan,begin_checkout,1
+Bahamas,add_shipping_info,1
+Bulgaria,purchase,1
+Cambodia,add_shipping_info,1
+Chile,add_payment_info,1
+Costa Rica,add_shipping_info,1
+Costa Rica,add_payment_info,1
+Costa Rica,purchase,1
+Croatia,add_payment_info,1
+Cyprus,add_shipping_info,1
+Cyprus,add_payment_info,1
+Cyprus,purchase,1
+Egypt,add_shipping_info,1
+Egypt,add_payment_info,1
+Egypt,purchase,1
+Ghana,add_shipping_info,1
+Guatemala,add_shipping_info,1
+Guatemala,add_payment_info,1
+Honduras,add_to_cart,1
+Iceland,begin_checkout,1
+Iraq,add_shipping_info,1
+Israel,add_shipping_info,1
+Jordan,begin_checkout,1
+Kenya,begin_checkout,1
+Kosovo,add_to_cart,1
+Kosovo,begin_checkout,1
+Kuwait,add_payment_info,1
+Kuwait,purchase,1
+Latvia,begin_checkout,1
+Latvia,add_shipping_info,1
+Lebanon,add_to_cart,1
+Lithuania,add_shipping_info,1
+Lithuania,add_payment_info,1
+Macao,begin_checkout,1
+Macao,add_shipping_info,1
+Macao,add_payment_info,1
+Macao,purchase,1
+Mongolia,begin_checkout,1
+Mongolia,add_shipping_info,1
+Morocco,add_shipping_info,1
+Myanmar (Burma),add_to_cart,1
+Nepal,begin_checkout,1
+Nepal,add_shipping_info,1
+New Zealand,add_shipping_info,1
+New Zealand,add_payment_info,1
+New Zealand,purchase,1
+Nigeria,add_shipping_info,1
+Nigeria,add_payment_info,1
+Nigeria,purchase,1
+Norway,add_shipping_info,1
+Pakistan,add_shipping_info,1
+Palestine,add_shipping_info,1
+Palestine,add_payment_info,1
+Palestine,purchase,1
+Panama,begin_checkout,1
+Panama,add_shipping_info,1
+Panama,add_payment_info,1
+Panama,purchase,1
+Paraguay,begin_checkout,1
+Puerto Rico,add_payment_info,1
+Puerto Rico,purchase,1
+Romania,add_shipping_info,1
+Romania,add_payment_info,1
+Romania,purchase,1
+Serbia,purchase,1
+South Africa,add_shipping_info,1
+South Africa,add_payment_info,1
+Trinidad & Tobago,add_to_cart,1
+Ukraine,add_payment_info,1
+Ukraine,purchase,1
+United Arab Emirates,add_payment_info,1
+Uruguay,add_shipping_info,1
+Uruguay,add_payment_info,1
+Uruguay,purchase,1
+Venezuela,begin_checkout,1
+Venezuela,add_shipping_info,1
+Albania,purchase,0
+Armenia,purchase,0
+Azerbaijan,add_shipping_info,0
+Azerbaijan,add_payment_info,0
+Azerbaijan,purchase,0
+Bahamas,add_payment_info,0
+Bahamas,purchase,0
+Bahrain,begin_checkout,0
+Bahrain,add_shipping_info,0
+Bahrain,add_payment_info,0
+Bahrain,purchase,0
+Bangladesh,purchase,0
+Belarus,add_shipping_info,0
+Belarus,add_payment_info,0
+Belarus,purchase,0
+Bolivia,add_shipping_info,0
+Bolivia,add_payment_info,0
+Bolivia,purchase,0
+Bosnia & Herzegovina,add_shipping_info,0
+Bosnia & Herzegovina,add_payment_info,0
+Bosnia & Herzegovina,purchase,0
+Cambodia,add_payment_info,0
+Cambodia,purchase,0
+Chile,purchase,0
+Croatia,purchase,0
+Dominican Republic,add_shipping_info,0
+Dominican Republic,add_payment_info,0
+Dominican Republic,purchase,0
+Ecuador,add_shipping_info,0
+Ecuador,add_payment_info,0
+Ecuador,purchase,0
+El Salvador,add_shipping_info,0
+El Salvador,add_payment_info,0
+El Salvador,purchase,0
+Estonia,begin_checkout,0
+Estonia,add_shipping_info,0
+Estonia,add_payment_info,0
+Estonia,purchase,0
+Georgia,begin_checkout,0
+Georgia,add_shipping_info,0
+Georgia,add_payment_info,0
+Georgia,purchase,0
+Ghana,add_payment_info,0
+Ghana,purchase,0
+Guatemala,purchase,0
+Honduras,begin_checkout,0
+Honduras,add_shipping_info,0
+Honduras,add_payment_info,0
+Honduras,purchase,0
+Hungary,add_shipping_info,0
+Hungary,add_payment_info,0
+Hungary,purchase,0
+Iceland,add_shipping_info,0
+Iceland,add_payment_info,0
+Iceland,purchase,0
+Iraq,add_payment_info,0
+Iraq,purchase,0
+Israel,add_payment_info,0
+Israel,purchase,0
+Jamaica,begin_checkout,0
+Jamaica,add_shipping_info,0
+Jamaica,add_payment_info,0
+Jamaica,purchase,0
+Jordan,add_shipping_info,0
+Jordan,add_payment_info,0
+Jordan,purchase,0
+Kazakhstan,add_shipping_info,0
+Kazakhstan,add_payment_info,0
+Kazakhstan,purchase,0
+Kenya,add_shipping_info,0
+Kenya,add_payment_info,0
+Kenya,purchase,0
+Kosovo,add_shipping_info,0
+Kosovo,add_payment_info,0
+Kosovo,purchase,0
+Latvia,add_payment_info,0
+Latvia,purchase,0
+Lebanon,begin_checkout,0
+Lebanon,add_shipping_info,0
+Lebanon,add_payment_info,0
+Lebanon,purchase,0
+Lithuania,purchase,0
+Luxembourg,add_shipping_info,0
+Luxembourg,add_payment_info,0
+Luxembourg,purchase,0
+Malta,add_shipping_info,0
+Malta,add_payment_info,0
+Malta,purchase,0
+Mongolia,add_payment_info,0
+Mongolia,purchase,0
+Morocco,add_payment_info,0
+Morocco,purchase,0
+Myanmar (Burma),begin_checkout,0
+Myanmar (Burma),add_shipping_info,0
+Myanmar (Burma),add_payment_info,0
+Myanmar (Burma),purchase,0
+Nepal,add_payment_info,0
+Nepal,purchase,0
+North Macedonia,add_shipping_info,0
+North Macedonia,add_payment_info,0
+North Macedonia,purchase,0
+Norway,add_payment_info,0
+Norway,purchase,0
+Oman,begin_checkout,0
+Oman,add_shipping_info,0
+Oman,add_payment_info,0
+Oman,purchase,0
+Pakistan,add_payment_info,0
+Pakistan,purchase,0
+Paraguay,add_shipping_info,0
+Paraguay,add_payment_info,0
+Paraguay,purchase,0
+Qatar,begin_checkout,0
+Qatar,add_shipping_info,0
+Qatar,add_payment_info,0
+Qatar,purchase,0
+Saudi Arabia,add_shipping_info,0
+Saudi Arabia,add_payment_info,0
+Saudi Arabia,purchase,0
+Slovakia,begin_checkout,0
+Slovakia,add_shipping_info,0
+Slovakia,add_payment_info,0
+Slovakia,purchase,0
+Slovenia,purchase,0
+South Africa,purchase,0
+Trinidad & Tobago,begin_checkout,0
+Trinidad & Tobago,add_shipping_info,0
+Trinidad & Tobago,add_payment_info,0
+Trinidad & Tobago,purchase,0
+Tunisia,add_shipping_info,0
+Tunisia,add_payment_info,0
+Tunisia,purchase,0
+United Arab Emirates,purchase,0
+Venezuela,add_payment_info,0
+Venezuela,purchase,0

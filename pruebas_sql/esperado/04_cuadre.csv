@@ -1,0 +1,12 @@
+tipo_fila,orden,categoria,fecha,transaction_id,transacciones,ingreso_compra,ingreso_items,diferencia,por_que
+resumen,1,cuadra,,,3,50.80,50.80,0.00,"T100 (30 contra 30), T200 (20 contra 20) y T901 (0.8 contra 0.7 + 0.1: en FLOAT64 difieren en una fracción de centavo, que redondeada da 0.00)"
+resumen,2,difiere,,,2,60.01,55.00,5.01,"Primer T300 (la compra dice 50 y sus productos suman 25 + 20 = 45) y T900 (10.01 contra 10.00: un centavo justo ya difiere, aunque en FLOAT64 la resta dé 0.0099999999999998). 50 + 10.01 = 60.01 y 45 + 10 = 55"
+resumen,3,duplicada,,,1,50.00,50.00,0.00,"Segundo T300 (10 segundos después): mismo id. Sus productos suman 50; si se quedara esta copia y no la primera, el T300 cuadraría"
+resumen,4,sin_items,,,1,12.00,0.00,12.00,"T400 dice 12 y no trae productos: el ingreso por producto no lo ve"
+resumen,5,sin_id,,,1,15.00,15.00,0.00,"La compra de 15 sin transaction_id. Cuadra en plata, pero no se puede identificar"
+total,6,total,,,8,187.81,170.80,17.01,"8 compras en rango; la T600 es del 1-feb. 30+20+50+50+15+12+10.01+0.8 = 187.81 y 30+20+45+50+15+0+10+0.8 = 170.8"
+detalle,2,difiere,2020-12-15,T300,1,50.00,45.00,5.00,Primer T300
+detalle,2,difiere,2020-12-18,T900,1,10.01,10.00,0.01,T900: un centavo
+detalle,3,duplicada,2020-12-15,T300,1,50.00,50.00,0.00,Segundo T300
+detalle,4,sin_items,2021-01-31,T400,1,12.00,0.00,12.00,T400
+detalle,5,sin_id,2021-01-31,,1,15.00,15.00,0.00,La compra sin id

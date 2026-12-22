@@ -1,0 +1,6 @@
+categoria,estado,transacciones,ingreso_compra,ingreso_items,diferencia
+cuadra,cuadra,3618,226000,226000,0
+difiere,no cuadra,833,81640,81562,78
+duplicada,no cuadra,335,22708,22698,10
+sin_items,no cuadra,0,0,0,0
+sin_id,no cuadra,906,31817,31850,-33

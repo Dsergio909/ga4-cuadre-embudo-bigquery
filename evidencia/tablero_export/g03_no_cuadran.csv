@@ -1,0 +1,12 @@
+categoria,diferencia_usd,compras,compra_mayor,compra_menor
+sin_id,0,804,0,0
+difiere,1,754,399,355
+duplicada,0,269,0,0
+sin_id,1,96,34,62
+difiere,2,73,45,28
+duplicada,1,62,32,30
+sin_id,2,5,2,3
+duplicada,2,4,4,0
+difiere,3,4,2,2
+difiere,4,2,1,1
+sin_id,3,1,0,1

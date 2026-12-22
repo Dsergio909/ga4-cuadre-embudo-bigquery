@@ -1,0 +1,10 @@
+fecha,dispositivo,usuarios,sesiones,compras,ingreso,ingreso_media_movil_7d,por_que
+2020-11-01,desktop,2,2,1,30.00,,"u1 (sesión 101, compra T100 de 30) y u8, que también trae ga_session_id 101 pero es otro usuario: 2 sesiones, no 1. Media vacía: antes del 7-nov no hay 7 días"
+2020-11-01,mobile,1,1,0,0.00,,"u8 empezó su sesión en mobile (session_start) y siguió en desktop: cada evento cuenta en su dispositivo"
+2020-11-02,(sin dato),1,0,0,0.00,,"u5 tiene dispositivo vacío y no trae ga_session_id: 1 usuario, 0 sesiones"
+2020-11-02,mobile,1,1,1,20.00,,"u2, sesión 201, compra T200 de 20"
+2020-12-15,desktop,2,2,0,0.00,0.00,"u1 (sesión 102) y u7 (sesión 701), sin compras. Ventana 9 a 15-dic de desktop: 0/7 = 0"
+2020-12-15,tablet,1,1,2,100.00,14.29,"u3, sesión 301: T300 dos veces de 50 = 100 (la repetida cuenta aquí). Media: 100/7 = 14.29"
+2020-12-18,tablet,1,1,1,10.01,15.72,"u9, sesión 901, T900 de 10.01. Ventana 12 a 18-dic de tablet: (100 + 10.01)/7 = 15.72. Con una ventana de 3 días daría 1.43"
+2020-12-22,tablet,1,1,1,0.80,1.54,"u9, sesión 902, T901 de 0.8. Ventana 16 a 22-dic: (10.01 + 0.8)/7 = 1.54. El 15-dic queda justo afuera; si entrara daría 15.83"
+2021-01-31,desktop,1,1,2,27.00,3.86,"u4, sesión 401: compra sin id de 15 + T400 de 12 = 27. Media: 27/7 = 3.86. El 1-feb no entra"

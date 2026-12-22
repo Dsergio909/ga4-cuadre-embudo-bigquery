@@ -1,0 +1,10 @@
+grafico,archivo_resultado,filtro,llaves
+g01_cuadre_categorias,resultados/maquina/04_cuadre.csv,tipo_fila=resumen,
+g02_diferencia_total,resultados/maquina/04_cuadre.csv,tipo_fila=total,
+g03_no_cuadran,evidencia/cuadre_diferencias.csv,,diferencia_usd
+g04_embudo_total,resultados/maquina/03_embudo.csv,corte=total,
+g05_embudo_dispositivo,resultados/maquina/03_embudo.csv,corte=dispositivo,
+g06_embudo_pais,resultados/maquina/03_embudo.csv,corte=pais,
+g07_productos,resultados/maquina/05_productos.csv,,item_name
+g08_diario,resultados/maquina/02_diario.csv,,
+g09_fuentes,resultados/maquina/06_fuentes.csv,,

@@ -1,0 +1,2 @@
+tablas_dataset,primera_tabla,ultima_tabla,tablas_en_rango,filas_en_rango,bytes_en_rango,bytes_dataset,por_que
+7,2020-11-01,2021-02-01,6,38,38000,41000,"7 tablas ficticias (1-nov, 2-nov, 15-dic, 18-dic, 22-dic, 31-ene y 1-feb). En rango quedan 6: el 1-feb sobra. Filas en rango: 10+7+9+7+2+3 = 38. Bytes ficticios = 1000 por fila: 38000 en rango y 41000 con el 1-feb"

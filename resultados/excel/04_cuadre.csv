@@ -1,0 +1,7 @@
+﻿tipo_fila;orden;categoria;fecha;transaction_id;transacciones;ingreso_compra;ingreso_items;diferencia
+resumen;1;cuadra;;;3618;226000,0;226000,0;0,0
+resumen;2;difiere;;;833;81640,0;81562,0;78,0
+resumen;3;duplicada;;;335;22708,0;22698,0;10,0
+resumen;4;sin_items;;;0;0,0;0,0;0,0
+resumen;5;sin_id;;;906;31817,0;31850,0;-33,0
+total;6;total;;;5692;362165,0;362110,0;55,0

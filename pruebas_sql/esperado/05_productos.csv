@@ -1,0 +1,4 @@
+item_name,item_ids_distintos,sesiones_vista,sesiones_carrito,sesiones_compra,tasa_carrito_pct,tasa_compra_pct,por_que
+"Camiseta ""ficticia""",2,4,4,3,100.00,50.00,"Un solo producto aunque llega con dos ids y dos formas del nombre: FIC-001 y, en la compra de 902, FIC-001-B (2 ids); la vista de 301 trae el nombre con &quot; y espacios, que limpio es el mismo. Visto en 101 de u1, 301, 102 y 101 de u8; al carrito en las cuatro; comprado en 101 de u1, 301 (T300 dos veces cuenta una sesión) y 902. De las que lo vieron, compraron 101 de u1 y 301: 4/4 y 2/4. La 601 es del 1-feb. Agrupado por item_id e item_name saldría en 3 filas"
+<Other>,1,3,1,4,33.33,66.67,"Visto en 201, 701 y 901; al carrito solo en 901; comprado en 201, 301, 901 y 902. De las que lo vieron: carrito 901 (1/3) y compra 201 y 901 (2/3)"
+(sin dato),1,0,0,1,,,"Nombre vacío, de FIC-003 (1 id). Solo aparece en la compra sin id de 401, sin vista: las tasas quedan vacías (0 de 0)"
