@@ -384,28 +384,6 @@ escrito en cualquier otra columna, o en cualquier otro archivo, sigue saltando.
 - El tablero lee una foto fija de los resultados, no BigQuery en vivo.
 - Las cifras describen una muestra ofuscada, no la tienda real.
 
-## Cómo explicarlo en 2 minutos
-
-> Quería practicar BigQuery con datos de verdad de un sitio de comercio electrónico, así que tomé la muestra pública
-> de GA4 de la tienda de Google y me inventé un caso: un área comercial con dos ingresos del trimestre que no cuadran.
->
-> La primera consulta mide qué tan sucios vienen los datos, porque Google avisa que algunos campos traen valores
-> de relleno. Después viene el cuadre compra por compra: comparo lo que dice cada compra con la suma de sus
-> productos, y cada compra cae en un tipo de diferencia: sin id, repetida, sin productos, o con un valor distinto. Así la diferencia
-> total queda explicada por partes.
->
-> También armé el embudo, pero ordenado: un paso solo cuenta si el anterior pasó antes (o a la vez). Si alguien paga sin pasar por
-> el carrito, no lo cuento como una compra del embudo completo.
->
-> Lo que más cuidé fue que todo se pueda comprobar. Probé el SQL sin cuenta, con eventos ficticios que tienen a
-> propósito los casos raros que listo arriba, y con respuestas que calculé a mano. Ninguna cifra del hallazgo se escribe a
-> mano: una prueba la compara con los resultados. Y cada consulta tiene un tope de costo antes de correr.
->
-> Después lo corrí en BigQuery sobre la muestra real. Los dos ingresos casi coinciden, pero el total engaña: unas
-> compras dan de más, otras de menos, y casi una de cada seis compras no trae id.
->
-> Con esos resultados armé un tablero de 3 páginas y comparé cada cifra que muestra con la que salió de BigQuery: no hubo diferencias.
-
 ## Qué hay en el repo
 
 | Carpeta | Qué tiene |
