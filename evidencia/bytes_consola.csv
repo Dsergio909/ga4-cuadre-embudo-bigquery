@@ -26,3 +26,14 @@ prueba_2a_corrida,prueba_control_totales.sql,job_CALTJOpNRocGK0GZnXwtaweaYl-S,0 
 consulta_2a_corrida,05_productos.sql,job_3DooNXfcJprPWgR_KdGvNWGVYFRI,1.09 GB,1170378588,1.09 GB,1.09 GB,1170378588,17:39
 chequeo,chequeo_moneda.sql,job_y_aCjI_w1sZUVNBzYWP1Xt3wXgV1,53.45 MB,56046387,53.45 MB,54 MB,56623104,17:40
 chequeo_2a_corrida,chequeo_fuente_por_usuario.sql,job_CnA5h9xaSKhTGg_g9PpLREsEhrqe,169.59 MB,177828004,169.59 MB,170 MB,178257920,17:41
+prueba_3a_corrida,prueba_05_productos.sql,job_lJklpCqnebSra8liw8iNwFwdYbLk,0 B,0,0 B,0 B,0,16:50
+prueba_3a_corrida,prueba_01_calidad.sql,job_sSJGplbNZFKR8e1K6Yfe1HcVGlqt,0 B,0,0 B,0 B,0,16:51
+prueba_3a_corrida,prueba_02_diario.sql,job_fN2GyiOioQnbx7CctQk8eGvdiQah,0 B,0,0 B,0 B,0,16:51
+prueba_3a_corrida,prueba_03_embudo.sql,job_IVNlDvyeTszEKgqscsJ_e0t_okCl,0 B,0,0 B,0 B,0,16:51
+prueba_3a_corrida,prueba_04_cuadre.sql,job_Yda5ZLmp201qjJUhED_ELoKR4Gkl,0 B,0,0 B,0 B,0,16:52
+prueba_3a_corrida,prueba_06_fuentes.sql,job_AUY4LotgMSczPDVfnqJC0b9lt6QD,0 B,0,0 B,0 B,0,16:52
+prueba_3a_corrida,prueba_control_totales.sql,job_EBuFNc1sMEMuhhNruDDX663fBUkm,0 B,0,0 B,0 B,0,16:53
+consulta_3a_corrida,05_productos.sql,job_i0wEF8bdKXPe-BXZQMlr1UrIIZ7V,1.09 GB,1170378588,1.09 GB,1.09 GB,1170378588,16:54
+consulta_2a_corrida,03_embudo.sql,job_3HHaRQxEWmhr2QV6vPc8fiNH-7T2,1.04 GB,1116691497,1.04 GB,1.04 GB,1116691497,16:55
+chequeo,chequeos/lista_de_productos.sql,job_gMB1pfni2zEEB0fIAIHjj2gNY4h1,1.89 GB,2029372047,1.89 GB,1.89 GB,2029372047,16:56
+chequeo,chequeos/compras_repetidas.sql,job__xA-73yEDmI3oiG3DUdzyteHOA9h,1.93 GB,2072321720,1.93 GB,1.93 GB,2072321720,16:56

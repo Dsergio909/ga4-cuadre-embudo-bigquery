@@ -104,6 +104,35 @@ def test_diferencias_contadas_suman_el_resumen():
         assert abs(neta - n(r["diferencia"])) <= 0.005 * (len(filas) + 1) + 1e-9, r
 
 
+def test_compras_repetidas_suman_las_duplicadas_del_cuadre():
+    """evidencia/compras_repetidas.csv parte en dos la categoría «duplicada» de 04_cuadre: mismas compras, mismo ingreso."""
+    ruta = RAIZ / "evidencia" / "compras_repetidas.csv"
+    filas = {f["tipo"]: f for f in como_tablas(*formato.leer_csv(ruta))}
+    assert set(filas) == {"misma_compra", "otra_compra"}, "solo cuentas: ninguna compra suelta"
+    resumen = next(f for f in desde_maquina()["04_cuadre"]
+                   if f["tipo_fila"] == "resumen" and f["categoria"] == "duplicada")
+    assert sum(n(f["compras"]) for f in filas.values()) == n(resumen["transacciones"])
+    assert abs(sum(n(f["ingreso_compra"]) for f in filas.values()) - n(resumen["ingreso_compra"])) <= 0.01 + 1e-9
+    for f in filas.values():
+        assert n(f["hasta_1_min"]) + n(f["hasta_30_min"]) + n(f["mas_de_30_min"]) == n(f["compras"]), f
+    igual = filas["misma_compra"]
+    assert n(igual["con_mismo_usuario"]) == n(igual["con_mismo_monto"]) == n(igual["compras"])
+
+
+def test_lista_de_productos_cierra_y_cuadra_con_05():
+    """evidencia/lista_de_productos.csv: las partes suman sus eventos, y los pares que cuenta son los de 05_productos."""
+    ruta = RAIZ / "evidencia" / "lista_de_productos.csv"
+    v = {(f["evento"], f["medida"]): n(f["valor"]) for f in como_tablas(*formato.leer_csv(ruta))}
+    for evento in ("view_item", "add_to_cart"):
+        e = {medida: valor for (ev, medida), valor in v.items() if ev == evento}
+        assert e["sin_productos"] + e["un_producto"] + e["varios_productos"] == e["eventos"]
+        assert e["con_marca"] + e["sin_marca"] + e["con_varias_marcas"] == e["eventos"]
+        assert e["con_marca_en_lista"] + e["con_marca_un_producto"] == e["con_marca"]
+    productos = desde_maquina()["05_productos"]
+    assert sum(n(f["sesiones_en_pantalla"]) for f in productos) == v["view_item", "pares_en_lista"]
+    assert sum(n(f["sesiones_carrito"]) for f in productos) == v["add_to_cart", "pares_con_marca"]
+
+
 def test_diario_suma_lo_de_control(datos):
     control = datos["control_totales"][0]
     diario = datos["02_diario"]
@@ -152,7 +181,7 @@ def test_ningun_porcentaje_pasa_de_100(datos):
     revisar = {
         "01_calidad": ["pct"],
         "03_embudo": ["pct_del_anterior", "pct_del_inicio"],
-        "05_productos": ["tasa_carrito_pct", "tasa_compra_pct"],
+        "05_productos": ["pct_pantalla_a_carrito", "pct_pantalla_a_compra"],
     }
     for consulta, columnas in revisar.items():
         for f in datos[consulta]:

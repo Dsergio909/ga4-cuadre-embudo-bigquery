@@ -225,20 +225,20 @@ def pagina_productos() -> str:
         for f in fuentes
     )
     filas = "\n".join(
-        f"<tr><td>{e(p['item_ids_distintos'])}</td><td>{e(p['item_name'])}</td><td class=n>{num(p['sesiones_vista'], 0)}</td>"
+        f"<tr><td>{e(p['item_ids_distintos'])}</td><td>{e(p['item_name'])}</td><td class=n>{num(p['sesiones_en_pantalla'], 0)}</td>"
         f"<td class=n>{num(p['sesiones_carrito'], 0)}</td><td class=n>{num(p['sesiones_compra'], 0)}</td>"
-        f"<td class=n>{num(p['tasa_carrito_pct'])}</td><td class=n>{num(p['tasa_compra_pct'])}</td></tr>"
+        f"<td class=n>{num(p['pct_pantalla_a_carrito'])}</td><td class=n>{num(p['pct_pantalla_a_compra'])}</td></tr>"
         for p in productos
     )
     return f"""
 <section class="pagina">
   <p class="num-pagina">3 de 3 · Productos y día a día · {ETIQUETA}</p>
-  <h1>¿Qué productos se ven mucho y se compran poco?</h1>
-  <p class="nota">Sesiones que vieron, agregaron al carrito y compraron cada producto.
-  Las tasas son sobre las sesiones que lo vieron.</p>
+  <h1>¿Qué productos salen mucho en pantalla y se compran poco?</h1>
+  <p class="nota">Sesiones en que cada producto salió en pantalla, se agregó al carrito y se compró.
+  Los % son sobre las de pantalla.</p>
   <table>
-    <thead><tr><th>Ids juntados</th><th>Producto</th><th class=n>Sesiones con vista</th><th class=n>Con carrito</th>
-    <th class=n>Con compra</th><th class=n>% carrito</th><th class=n>% compra</th></tr></thead>
+    <thead><tr><th>Ids juntados</th><th>Producto</th><th class=n>Sesiones en pantalla</th><th class=n>Con carrito</th>
+    <th class=n>Con compra</th><th class=n>% de pantalla a carrito</th><th class=n>% de pantalla a compra</th></tr></thead>
     <tbody>{filas}</tbody>
   </table>
   <h2>Ingreso por día y media móvil de 7 días (USD)</h2>

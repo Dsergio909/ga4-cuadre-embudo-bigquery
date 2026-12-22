@@ -2,11 +2,14 @@
 evidencia/productos_resumen.csv (id,valor) para que cifras.csv lo pueda citar.
 
 Cuentas:
-  nombres              filas del resultado (un nombre limpio por fila)
-  nombres_varios_ids   nombres con item_ids_distintos > 1
-  nombres_vista_compra nombres con sesiones_vista > 0 y sesiones_compra > 0
-  nombres_solo_vista   nombres con sesiones_vista > 0 y sesiones_compra = 0
-  nombres_solo_compra  nombres con sesiones_vista = 0 y sesiones_compra > 0
+  nombres                  filas del resultado (un nombre limpio por fila)
+  nombres_varios_ids       nombres con item_ids_distintos > 1
+  nombres_pantalla_compra  nombres con sesiones_en_pantalla > 0 y sesiones_compra > 0
+  nombres_solo_pantalla    nombres con sesiones_en_pantalla > 0 y sesiones_compra = 0
+  nombres_solo_compra      nombres con sesiones_en_pantalla = 0 y sesiones_compra > 0
+  nombres_solo_carrito     nombres con las dos en 0: solo llegaron al carrito
+  nombres_4000             nombres con 4.000 sesiones en pantalla o más
+  nombres_4000_compra      de esos, los que tienen al menos una compra (de ahí salen los ejemplos del README)
 
 Uso: python scripts/resumen_productos.py          (escribe el archivo)
      python scripts/resumen_productos.py --verificar   (sale con 1 si el archivo no es el de hoy)
@@ -25,14 +28,17 @@ SALIDA = RAIZ / "evidencia" / "productos_resumen.csv"
 def contar(ruta: Path = ENTRADA) -> list[tuple[str, int]]:
     with ruta.open(encoding="utf-8", newline="") as f:
         filas = list(csv.DictReader(f))
-    vistas = lambda x: int(x["sesiones_vista"])  # noqa: E731
+    pantalla = lambda x: int(x["sesiones_en_pantalla"])  # noqa: E731
     compras = lambda x: int(x["sesiones_compra"])  # noqa: E731
     return [
         ("nombres", len(filas)),
         ("nombres_varios_ids", sum(1 for x in filas if int(x["item_ids_distintos"]) > 1)),
-        ("nombres_vista_compra", sum(1 for x in filas if vistas(x) > 0 and compras(x) > 0)),
-        ("nombres_solo_vista", sum(1 for x in filas if vistas(x) > 0 and compras(x) == 0)),
-        ("nombres_solo_compra", sum(1 for x in filas if vistas(x) == 0 and compras(x) > 0)),
+        ("nombres_pantalla_compra", sum(1 for x in filas if pantalla(x) > 0 and compras(x) > 0)),
+        ("nombres_solo_pantalla", sum(1 for x in filas if pantalla(x) > 0 and compras(x) == 0)),
+        ("nombres_solo_compra", sum(1 for x in filas if pantalla(x) == 0 and compras(x) > 0)),
+        ("nombres_solo_carrito", sum(1 for x in filas if pantalla(x) == 0 and compras(x) == 0)),
+        ("nombres_4000", sum(1 for x in filas if pantalla(x) >= 4000)),
+        ("nombres_4000_compra", sum(1 for x in filas if pantalla(x) >= 4000 and compras(x) > 0)),
     ]
 
 

@@ -1,0 +1,3 @@
+tipo,compras,ingreso_compra,con_mismo_usuario,con_mismo_monto,hasta_1_min,hasta_30_min,mas_de_30_min
+misma_compra,320,21518.0,320,320,294,26,0
+otra_compra,15,1190.0,0,0,0,0,15

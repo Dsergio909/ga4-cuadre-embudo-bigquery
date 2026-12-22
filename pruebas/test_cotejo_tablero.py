@@ -30,12 +30,12 @@ def test_un_numero_ambiguo_no_se_adivina(texto, sin_regional, es, en):
 
 def test_cifra_ambigua_se_marca_y_con_regional_se_resuelve(tmp_path):
     (tmp_path / "r").mkdir()
-    (tmp_path / "r" / "05.csv").write_text("item_id,sesiones_vista\nA,1234\nB,1.234\n", encoding="utf-8")
+    (tmp_path / "r" / "05.csv").write_text("item_id,sesiones_en_pantalla\nA,1234\nB,1.234\n", encoding="utf-8")
     mapa = tmp_path / "mapa.csv"
     mapa.write_text("grafico,archivo_resultado,filtro\ng,r/05.csv,\n", encoding="utf-8")
     (tmp_path / "e").mkdir()
     # Tablero en español: «1.234» es 1234 (coincide con A) y «1,234» es 1,234 (coincide con B).
-    (tmp_path / "e" / "g.csv").write_text('item_id,sesiones_vista\nA,1.234\nB,"1,234"\n', encoding="utf-8")
+    (tmp_path / "e" / "g.csv").write_text('item_id,sesiones_en_pantalla\nA,1.234\nB,"1,234"\n', encoding="utf-8")
     sin_regional = {f["llave"]: f["coincide"] for f in cotejo_tablero.cotejar(tmp_path, mapa, tmp_path / "e")}
     assert sin_regional == {"A": "ambiguo", "B": "ambiguo"}
     en_espanol = {f["llave"]: f["coincide"] for f in cotejo_tablero.cotejar(tmp_path, mapa, tmp_path / "e", "es")}
@@ -75,15 +75,15 @@ def test_suma_cuando_el_grafico_agrupa_mas(tmp_path):
 def test_no_deja_pasar_filas_que_faltan_ni_columnas_renombradas(tmp_path):
     (tmp_path / "r").mkdir()
     (tmp_path / "r" / "05.csv").write_text(
-        "item_id,sesiones_vista\nA,5\nB,3\nC,1\n", encoding="utf-8")
+        "item_id,sesiones_en_pantalla\nA,5\nB,3\nC,1\n", encoding="utf-8")
     mapa = tmp_path / "mapa.csv"
     mapa.write_text("grafico,archivo_resultado,filtro\ng1,r/05.csv,\ng2,r/05.csv,\n", encoding="utf-8")
     (tmp_path / "e").mkdir()
-    (tmp_path / "e" / "g1.csv").write_text("item_id,sesiones_vista\nA,5\n", encoding="utf-8")
+    (tmp_path / "e" / "g1.csv").write_text("item_id,sesiones_en_pantalla\nA,5\n", encoding="utf-8")
     (tmp_path / "e" / "g2.csv").write_text("item_id,Vistas\nA,999\nB,3\nC,1\n", encoding="utf-8")
     filas = cotejo_tablero.cotejar(tmp_path, mapa, tmp_path / "e")
     estados = {(f["grafico"], f["llave"], f["columna"], f["coincide"]) for f in filas}
-    assert ("g1", "A", "sesiones_vista", "si") in estados
+    assert ("g1", "A", "sesiones_en_pantalla", "si") in estados
     assert ("g1", "B", "", "falta_en_tablero") in estados
     assert ("g1", "C", "", "falta_en_tablero") in estados
     assert ("g2", "", "Vistas", "columna_desconocida") in estados

@@ -569,7 +569,7 @@
    "_TABLE_SUFFIX": "20201102"
   },
   {
-   "caso": "S201: paga sin pasar por el carrito (no cuenta desde add_to_cart en el embudo ordenado)",
+   "caso": "S201: paga sin pasar por el carrito (no cuenta desde add_to_cart en el embudo ordenado). La página trae una lista de 2 productos: los 2 salen en pantalla y no se sabe cuál abrió",
    "event_date": "20201102",
    "event_timestamp": 1604275310000000,
    "event_name": "view_item",
@@ -612,7 +612,13 @@
     {
      "item_id": "FIC-002",
      "item_name": "<Other>",
-     "quantity": 1,
+     "quantity": null,
+     "item_revenue_in_usd": null
+    },
+    {
+     "item_id": "FIC-001",
+     "item_name": "Camiseta \"ficticia\"",
+     "quantity": null,
      "item_revenue_in_usd": null
     }
    ],
@@ -1201,7 +1207,7 @@
    "_TABLE_SUFFIX": "20201215"
   },
   {
-   "caso": "S102: llega al carrito y no compra",
+   "caso": "S102: llega al carrito y no compra. El evento trae la lista de 2 productos y solo la camiseta tiene quantity: esa es la que se agregó",
    "event_date": "20201215",
    "event_timestamp": 1607991020000000,
    "event_name": "add_to_cart",
@@ -1242,6 +1248,12 @@
    },
    "items": [
     {
+     "item_id": "FIC-002",
+     "item_name": "<Other>",
+     "quantity": null,
+     "item_revenue_in_usd": null
+    },
+    {
      "item_id": "FIC-001",
      "item_name": "Camiseta \"ficticia\"",
      "quantity": 1,
@@ -1251,7 +1263,7 @@
    "_TABLE_SUFFIX": "20201215"
   },
   {
-   "caso": "S701: sesión sin session_start (no entra al embudo). Fuente <Other> con medio NULL: separa en 01_calidad la fuente del medio y en 06_fuentes limpia solo el medio",
+   "caso": "S701: sesión sin session_start (no entra al embudo). Fuente <Other> con medio NULL: separa en 01_calidad la fuente del medio y en 06_fuentes limpia solo el medio. El view_item llega sin productos: no pone a ninguno en pantalla",
    "event_date": "20201215",
    "event_timestamp": 1607991100000000,
    "event_name": "view_item",
@@ -1290,14 +1302,7 @@
     "transaction_id": null,
     "purchase_revenue": null
    },
-   "items": [
-    {
-     "item_id": "FIC-002",
-     "item_name": "<Other>",
-     "quantity": 1,
-     "item_revenue_in_usd": null
-    }
-   ],
+   "items": [],
    "_TABLE_SUFFIX": "20201215"
   },
   {
@@ -1394,7 +1399,7 @@
    "_TABLE_SUFFIX": "20201218"
   },
   {
-   "caso": "S901: compra en orden con view_item y add_to_cart en el mismo microsegundo; T900 difiere en un centavo justo (10,01 contra 10,00: en FLOAT64 la resta da 0,0099999999999998)",
+   "caso": "S901: compra en orden con view_item y add_to_cart en el mismo microsegundo; T900 difiere en un centavo justo (10,01 contra 10,00: en FLOAT64 la resta da 0,0099999999999998). El evento trae la lista y ningún producto tiene quantity: no se sabe cuál se agregó y no cuenta para ninguno",
    "event_date": "20201218",
    "event_timestamp": 1608285610000000,
    "event_name": "add_to_cart",
@@ -1437,7 +1442,13 @@
     {
      "item_id": "FIC-002",
      "item_name": "<Other>",
-     "quantity": 1,
+     "quantity": null,
+     "item_revenue_in_usd": null
+    },
+    {
+     "item_id": "FIC-001",
+     "item_name": "Camiseta \"ficticia\"",
+     "quantity": null,
      "item_revenue_in_usd": null
     }
    ],

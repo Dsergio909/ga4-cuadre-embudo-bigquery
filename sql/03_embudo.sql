@@ -9,6 +9,9 @@
 -- Así, una sesión que paga sin haber agregado al carrito se queda en el paso 2.
 -- Se usa "<=" porque GA4 puede poner el mismo event_timestamp a dos eventos seguidos.
 -- Las sesiones sin session_start o sin ga_session_id no entran (01_calidad.sql dice cuántas son).
+-- Los pasos son EVENTOS, no lo que hizo la persona. view_item se llama «ver un producto», pero en esta muestra
+-- también llega desde páginas con una lista de productos, y a veces sin ninguno: llegar al paso 2 quiere decir
+-- que la sesión tuvo un view_item, no que alguien abrió la ficha de un producto (sql/chequeos/lista_de_productos.sql).
 -- Dispositivo y país: los del primer evento de la sesión.
 
 WITH eventos AS (

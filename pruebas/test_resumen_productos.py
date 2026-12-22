@@ -17,4 +17,5 @@ def test_el_resumen_es_el_de_los_resultados():
 
 def test_las_cuentas_cierran_con_el_total():
     c = dict(resumen_productos.contar())
-    assert c["nombres_vista_compra"] + c["nombres_solo_vista"] + c["nombres_solo_compra"] == c["nombres"]
+    partes = ("nombres_pantalla_compra", "nombres_solo_pantalla", "nombres_solo_compra", "nombres_solo_carrito")
+    assert sum(c[p] for p in partes) == c["nombres"]

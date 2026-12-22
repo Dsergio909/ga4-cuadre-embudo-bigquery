@@ -43,12 +43,12 @@
     "bytes_facturados": 1116691497,
     "csv_excel": "resultados/excel/03_embudo.csv",
     "csv_maquina": "resultados/maquina/03_embudo.csv",
-    "fecha_corrida": "2026-12-14T17:06 (hora local de la consola)",
+    "fecha_corrida": "2026-12-22T16:55 (hora local de la consola)",
     "filas": 791,
-    "job_id": "job_uY6ZtG6yxKEWvK2rPcFWakOzk5Z6",
+    "job_id": "job_3HHaRQxEWmhr2QV6vPc8fiNH-7T2",
     "sha256_csv_excel": "0d86f2cbf9b7227c4cc9bfd5822d93be6e63bf14e52f90043f89c4935ef52bf0",
     "sha256_csv_maquina": "d65d038d53844be223e371d8519f7a80f76f1d3054dbbae4f4679c008306377f",
-    "sha256_sql": "6d54a05eb833ce28525621897d5a08d1b20234500f424f03ef7db85ac2d4e91f",
+    "sha256_sql": "8329bd78123c4075e5e81274843008383b9f11ab5afddf634a2315a076e0665a",
     "sql": "sql/03_embudo.sql"
   },
   "04_cuadre": {
@@ -71,12 +71,12 @@
     "bytes_facturados": 1170378588,
     "csv_excel": "resultados/excel/05_productos.csv",
     "csv_maquina": "resultados/maquina/05_productos.csv",
-    "fecha_corrida": "2026-12-14T17:39 (hora local de la consola)",
+    "fecha_corrida": "2026-12-22T16:54 (hora local de la consola)",
     "filas": 429,
-    "job_id": "job_3DooNXfcJprPWgR_KdGvNWGVYFRI",
-    "sha256_csv_excel": "604223f0a22ce239799f6e64ec63db0f0ebbfeacec7c3a5a5b14fc31145c5572",
-    "sha256_csv_maquina": "0439fc661856d2bd13001b36b60f6f12fa1266b208fb2d5501b3dcd104067b8d",
-    "sha256_sql": "527bd2443b972ea9e850c7fed2927131787323bbdd5e7702ddabf274ddc2859d",
+    "job_id": "job_i0wEF8bdKXPe-BXZQMlr1UrIIZ7V",
+    "sha256_csv_excel": "924fc01e91e42e0d6bcb7e1dec8a3b57b0e42c28420b6ceb0d4c909299376ed4",
+    "sha256_csv_maquina": "07afc843764f9d7ac59d61a2bffe9414b883c0a02ea3c8fa05644e9af7485cba",
+    "sha256_sql": "cb1b0b33bec640b58b110a01371279dfa289b5d41b1e8117c8991d07c592c311",
     "sql": "sql/05_productos.sql"
   },
   "06_fuentes": {

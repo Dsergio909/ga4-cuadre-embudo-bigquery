@@ -1,6 +1,9 @@
 id,valor
 nombres,429
 nombres_varios_ids,413
-nombres_vista_compra,388
-nombres_solo_vista,33
+nombres_pantalla_compra,388
+nombres_solo_pantalla,33
 nombres_solo_compra,8
+nombres_solo_carrito,0
+nombres_4000,98
+nombres_4000_compra,93
