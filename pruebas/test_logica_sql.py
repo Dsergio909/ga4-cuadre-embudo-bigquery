@@ -176,8 +176,8 @@ def test_chequeo_lista_de_productos(con):
     add_to_cart (3 de un producto y 2 con lista; en una de esas listas nadie trae quantity)."""
     _, filas = apoyo_sql.correr(con, apoyo_sql.CARPETA_SQL / "chequeos" / "lista_de_productos.sql")
     d = {(e, m): float(v) for e, m, v in filas}
-    ver = {m: d["view_item", m] for m in ("eventos", "sin_productos", "un_producto", "varios_productos")}
-    assert ver == {"eventos": 7, "sin_productos": 1, "un_producto": 5, "varios_productos": 1}
+    ver = {m: d["view_item", m] for m in ("eventos", "sin_productos", "un_producto", "varios_productos", "productos_maximo")}
+    assert ver == {"eventos": 7, "sin_productos": 1, "un_producto": 5, "varios_productos": 1, "productos_maximo": 2}
     carro = {m: d["add_to_cart", m] for m in ("eventos", "con_marca", "con_marca_en_lista", "con_marca_un_producto",
                                               "sin_marca", "pct_con_marca", "productos_promedio", "pares_en_lista",
                                               "pares_con_marca", "productos_por_sesion_en_lista",
@@ -194,7 +194,8 @@ def test_chequeo_lista_de_productos(con):
 
 def test_chequeo_compras_repetidas(tmp_path):
     """T1 va tres veces: la segunda es la misma compra 40 segundos después y la tercera es de otro usuario con otro
-    monto. T2 se repite igual a los 10 minutos. T3 sale una vez y la compra sin id no entra."""
+    monto. T2 queda registrada tres veces: son 2 registros que sobran y una sola compra. T3 sale una vez y la compra
+    sin id no entra. La tercera vez de T2 trae otro ingreso por productos: las dos sumas no sobran lo mismo."""
     taza, gorra = [("A", "Taza", 10.0)], [("B", "Gorra", 99.0)]
     t = 1606780800000000
     eventos = [
@@ -203,14 +204,42 @@ def test_chequeo_compras_repetidas(tmp_path):
         evento("purchase", "u2", t + 5 * 86400_000_000, gorra, tid="T1", ingreso=99.0, sesion=2, fecha="20201206"),
         evento("purchase", "u3", t, gorra, tid="T2", ingreso=99.0, sesion=3),
         evento("purchase", "u3", t + 600_000_000, gorra, tid="T2", ingreso=99.0, sesion=3),
+        evento("purchase", "u3", t + 660_000_000, [("B", "Gorra", 98.0)], tid="T2", ingreso=99.0, sesion=3),
         evento("purchase", "u4", t, taza, tid="T3", ingreso=10.0, sesion=4),
         evento("purchase", "u4", t, taza, tid=None, ingreso=10.0, sesion=4),
         evento("purchase", "u4", t + 1, taza, tid="(not set)", ingreso=10.0, sesion=4),
     ]
     filas = correr_con(tmp_path / "r", "chequeos/compras_repetidas", eventos)
     assert [tuple(f.values()) for f in filas] == [
-        ("misma_compra", 2, 109.0, 2, 2, 1, 1, 0), ("otra_compra", 1, 99.0, 0, 0, 0, 0, 1)]
+        ("misma_compra", 3, 2, 208.0, 207.0, 3, 3, 1, 2, 0), ("otra_compra", 1, 1, 99.0, 99.0, 0, 0, 0, 0, 1)]
     # Las mismas que 04_cuadre llama duplicadas
     cuadre = correr_con(tmp_path / "c", "04_cuadre", eventos)
     duplicadas = next(f for f in cuadre if f["tipo_fila"] == "resumen" and f["categoria"] == "duplicada")
-    assert duplicadas["transacciones"] == sum(f["compras"] for f in filas) == 3
+    assert duplicadas["transacciones"] == sum(f["registros"] for f in filas) == 4
+
+
+def test_chequeo_compras_sin_id(tmp_path):
+    """u1 repite una compra sin id (NULL y '(not set)' son lo mismo) y tiene otra igual en otra sesión, que no cuenta. u2
+    tiene dos en cero. u3 tiene una sin id igual a una con id. Con id: T1 se repite con su propio id (no cuenta) y T2 y T3
+    son iguales con ids distintos."""
+    taza, gorra = [("A", "Taza", 10.0)], [("B", "Gorra", 0.0)]
+    t = 1606780800000000
+    eventos = [
+        evento("purchase", "u1", t, taza, tid=None, ingreso=10.0),
+        evento("purchase", "u1", t + 30_000_000, taza, tid="(not set)", ingreso=10.0),
+        evento("purchase", "u1", t + 60_000_000, taza, tid="", ingreso=11.0),
+        evento("purchase", "u1", t + 90_000_000, taza, tid=None, ingreso=10.0, sesion=2),
+        evento("purchase", "u2", t, gorra, tid=None, ingreso=0.0),
+        evento("purchase", "u2", t + 3600_000_000, gorra, tid=None, ingreso=0.0),
+        evento("purchase", "u3", t, taza, tid=None, ingreso=10.0),
+        evento("purchase", "u3", t + 1, taza, tid="T1", ingreso=10.0),
+        evento("purchase", "u3", t + 2, taza, tid="T1", ingreso=10.0),
+        evento("purchase", "u4", t, taza, tid="T2", ingreso=10.0),
+        evento("purchase", "u4", t + 120_000_000, taza, tid="T3", ingreso=10.0),
+    ]
+    filas = {f["grupo"]: tuple(f.values())[1:] for f in correr_con(tmp_path / "s", "chequeos/compras_sin_id", eventos)}
+    assert filas == {
+        "con_id": (3, 0, 30.0, 30.0, 1, 1, 10.0, 10.0, 0, 1, 0, 0),
+        "sin_id_con_ingreso": (5, 0, 51.0, 50.0, 1, 1, 10.0, 10.0, 1, 0, 0, 1),
+        "sin_id_en_cero": (2, 0, 0.0, 0.0, 1, 1, 0.0, 0.0, 0, 0, 1, 0),
+    }

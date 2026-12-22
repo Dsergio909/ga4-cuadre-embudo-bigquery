@@ -7,6 +7,8 @@
 -- con_mismo_usuario y con_mismo_monto: en cuántas hay una anterior del mismo id que coincide al menos en eso.
 -- hasta_1_min, hasta_30_min y mas_de_30_min: cuánto pasó desde la primera compra igual (o, en otra_compra, desde
 -- la primera compra con ese id).
+-- «registros» son los que sobran, no compras: una compra que quedó cuatro veces suma 3. «compras_distintas» dice cuántas
+-- compras hay detrás de esos registros.
 -- «Usuario» es user_pseudo_id: un navegador o dispositivo, no una persona con nombre.
 -- Salida: una fila por tipo, solo cuentas. Ningún transaction_id ni compra suelta sale de aquí.
 
@@ -37,6 +39,7 @@ numeradas AS (
   SELECT
     event_timestamp,
     ingreso_compra,
+    ingreso_items,
     ROW_NUMBER() OVER (
       PARTITION BY transaction_id
       ORDER BY event_timestamp, user_pseudo_id, event_date, ingreso_compra, ingreso_items, productos
@@ -61,6 +64,8 @@ duplicadas AS (
   SELECT
     IF(vez_igual > 1, 'misma_compra', 'otra_compra') AS tipo,
     ingreso_compra,
+    ingreso_items,
+    vez_igual,
     vez_usuario,
     vez_monto,
     (event_timestamp - IF(vez_igual > 1, primera_igual, primera_del_id)) / 60000000 AS minutos
@@ -70,8 +75,11 @@ duplicadas AS (
 
 SELECT
   tipo,
-  COUNT(*) AS compras,
+  COUNT(*) AS registros,
+  -- En misma_compra, la segunda vez de cada compra sale una sola vez; en otra_compra todas son la primera
+  COUNTIF(vez_igual <= 2) AS compras_distintas,
   ROUND(SUM(ingreso_compra), 2) AS ingreso_compra,
+  ROUND(SUM(ingreso_items), 2) AS ingreso_items,
   COUNTIF(vez_usuario > 1) AS con_mismo_usuario,
   COUNTIF(vez_monto > 1) AS con_mismo_monto,
   COUNTIF(minutos <= 1) AS hasta_1_min,

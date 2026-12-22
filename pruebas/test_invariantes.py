@@ -105,18 +105,43 @@ def test_diferencias_contadas_suman_el_resumen():
 
 
 def test_compras_repetidas_suman_las_duplicadas_del_cuadre():
-    """evidencia/compras_repetidas.csv parte en dos la categoría «duplicada» de 04_cuadre: mismas compras, mismo ingreso."""
+    """evidencia/compras_repetidas.csv parte en dos la categoría «duplicada» de 04_cuadre: mismas compras y los mismos
+    dos ingresos."""
     ruta = RAIZ / "evidencia" / "compras_repetidas.csv"
     filas = {f["tipo"]: f for f in como_tablas(*formato.leer_csv(ruta))}
     assert set(filas) == {"misma_compra", "otra_compra"}, "solo cuentas: ninguna compra suelta"
     resumen = next(f for f in desde_maquina()["04_cuadre"]
                    if f["tipo_fila"] == "resumen" and f["categoria"] == "duplicada")
-    assert sum(n(f["compras"]) for f in filas.values()) == n(resumen["transacciones"])
-    assert abs(sum(n(f["ingreso_compra"]) for f in filas.values()) - n(resumen["ingreso_compra"])) <= 0.01 + 1e-9
+    assert sum(n(f["registros"]) for f in filas.values()) == n(resumen["transacciones"])
+    for ingreso in ("ingreso_compra", "ingreso_items"):
+        assert abs(sum(n(f[ingreso]) for f in filas.values()) - n(resumen[ingreso])) <= 0.01 + 1e-9
     for f in filas.values():
-        assert n(f["hasta_1_min"]) + n(f["hasta_30_min"]) + n(f["mas_de_30_min"]) == n(f["compras"]), f
+        assert n(f["hasta_1_min"]) + n(f["hasta_30_min"]) + n(f["mas_de_30_min"]) == n(f["registros"]), f
+        assert 0 < n(f["compras_distintas"]) <= n(f["registros"]), f
     igual = filas["misma_compra"]
-    assert n(igual["con_mismo_usuario"]) == n(igual["con_mismo_monto"]) == n(igual["compras"])
+    assert n(igual["con_mismo_usuario"]) == n(igual["con_mismo_monto"]) == n(igual["registros"])
+
+
+def test_compras_sin_id_suman_las_del_cuadre():
+    """evidencia/compras_sin_id.csv: los dos grupos sin id son la categoría «sin_id» de 04_cuadre, y las compras con id
+    más los registros repetidos son todas las demás."""
+    filas = {f["grupo"]: f for f in como_tablas(*formato.leer_csv(RAIZ / "evidencia" / "compras_sin_id.csv"))}
+    assert set(filas) == {"con_id", "sin_id_con_ingreso", "sin_id_en_cero"}, "solo cuentas: ninguna compra suelta"
+    repetidas = next(f for f in como_tablas(*formato.leer_csv(RAIZ / "evidencia" / "compras_repetidas.csv"))
+                     if f["tipo"] == "misma_compra")
+    cuadre = desde_maquina()["04_cuadre"]
+    sin_id = next(f for f in cuadre if f["tipo_fila"] == "resumen" and f["categoria"] == "sin_id")
+    total = next(f for f in cuadre if f["tipo_fila"] == "total")
+    grupos = [filas["sin_id_con_ingreso"], filas["sin_id_en_cero"]]
+    assert sum(n(f["registros"]) for f in grupos) == n(sin_id["transacciones"])
+    assert n(filas["con_id"]["registros"]) + n(repetidas["registros"]) == n(total["transacciones"]) - n(sin_id["transacciones"])
+    for ingreso in ("ingreso_compra", "ingreso_items"):
+        assert n(filas["sin_id_en_cero"][ingreso]) == 0
+        assert abs(sum(n(f[ingreso]) for f in grupos) - n(sin_id[ingreso])) <= 0.02 + 1e-9
+        con_id = n(filas["con_id"][ingreso]) + n(repetidas[ingreso])
+        assert abs(con_id - (n(total[ingreso]) - n(sin_id[ingreso]))) <= 0.03 + 1e-9
+    for f in filas.values():
+        assert n(f["hasta_1_min"]) + n(f["hasta_30_min"]) + n(f["mas_de_30_min"]) == n(f["parecen_repetidas"]), f
 
 
 def test_lista_de_productos_cierra_y_cuadra_con_05():
@@ -128,6 +153,7 @@ def test_lista_de_productos_cierra_y_cuadra_con_05():
         assert e["sin_productos"] + e["un_producto"] + e["varios_productos"] == e["eventos"]
         assert e["con_marca"] + e["sin_marca"] + e["con_varias_marcas"] == e["eventos"]
         assert e["con_marca_en_lista"] + e["con_marca_un_producto"] == e["con_marca"]
+        assert e["productos_promedio"] <= e["productos_maximo"] and e["productos_mediana"] <= e["productos_maximo"]
     productos = desde_maquina()["05_productos"]
     assert sum(n(f["sesiones_en_pantalla"]) for f in productos) == v["view_item", "pares_en_lista"]
     assert sum(n(f["sesiones_carrito"]) for f in productos) == v["add_to_cart", "pares_con_marca"]

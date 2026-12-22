@@ -52,7 +52,9 @@ cuadra_diferencia,0,resultados/maquina/04_cuadre.csv,tipo_fila=resumen;categoria
 sin_items_diferencia,0,resultados/maquina/04_cuadre.csv,tipo_fila=resumen;categoria=sin_items,diferencia,0.0,0
 prod_nombres,429,evidencia/productos_resumen.csv,id=nombres,valor,429,0
 prod_nombres_varios_ids,413,evidencia/productos_resumen.csv,id=nombres_varios_ids,valor,413,0
-prod_nombres_pantalla_compra,388,evidencia/productos_resumen.csv,id=nombres_pantalla_compra,valor,388,0
+prod_nombres_producto,428,evidencia/productos_resumen.csv,id=nombres_producto,valor,428,0
+prod_not_set_compra,409,resultados/maquina/05_productos.csv,item_name=(not set),sesiones_compra,409,0
+prod_nombres_pantalla_compra,387,evidencia/productos_resumen.csv,id=nombres_pantalla_compra,valor,387,0
 prod_nombres_solo_pantalla,33,evidencia/productos_resumen.csv,id=nombres_solo_pantalla,valor,33,0
 prod_nombres_solo_compra,8,evidencia/productos_resumen.csv,id=nombres_solo_compra,valor,8,0
 ej_fav_tee_ids,3,resultados/maquina/05_productos.csv,item_name=YouTube Women's Favorite Tee White,item_ids_distintos,3,0
@@ -84,6 +86,9 @@ par_charcoal_a_pantalla,11.681,resultados/maquina/05_productos.csv,item_name=Goo
 par_charcoal_a_compra,0,resultados/maquina/05_productos.csv,item_name=Google F/C Long Sleeve Tee Charcoal,sesiones_compra,0,0
 par_charcoal_b_pantalla,0,resultados/maquina/05_productos.csv,item_name=Google F/C Longsleeve Charcoal,sesiones_en_pantalla,0,0
 par_charcoal_b_compra,121,resultados/maquina/05_productos.csv,item_name=Google F/C Longsleeve Charcoal,sesiones_compra,121,0
+gorra_carrito,1.851,resultados/maquina/05_productos.csv,item_name=YouTube Twill Sandwich Cap Black,sesiones_carrito,1851,0
+gorra_pct_carrito,"18,60",resultados/maquina/05_productos.csv,item_name=YouTube Twill Sandwich Cap Black,pct_pantalla_a_carrito,18.6,2
+gorra_compra,88,resultados/maquina/05_productos.csv,item_name=YouTube Twill Sandwich Cap Black,sesiones_compra,88,0
 moneda_otra,0,evidencia/moneda.csv,,compras_en_otra_moneda,0,0
 moneda_compras,5.692,evidencia/moneda.csv,,compras,5692,0
 difieren_1usd,754,evidencia/cuadre_diferencias.csv,categoria=difiere;diferencia_usd=1.0,compras,754,0
@@ -92,11 +97,19 @@ difieren_3usd,4,evidencia/cuadre_diferencias.csv,categoria=difiere;diferencia_us
 difieren_4usd,2,evidencia/cuadre_diferencias.csv,categoria=difiere;diferencia_usd=4.0,compras,2,0
 duplicadas_sin_diferencia,269,evidencia/cuadre_diferencias.csv,categoria=duplicada;diferencia_usd=0.0,compras,269,0
 sin_id_sin_diferencia,804,evidencia/cuadre_diferencias.csv,categoria=sin_id;diferencia_usd=0.0,compras,804,0
-repetidas_compras,320,evidencia/compras_repetidas.csv,tipo=misma_compra,compras,320,0
+repetidas_registros,320,evidencia/compras_repetidas.csv,tipo=misma_compra,registros,320,0
+repetidas_compras,314,evidencia/compras_repetidas.csv,tipo=misma_compra,compras_distintas,314,0
 repetidas_ingreso,21.518,evidencia/compras_repetidas.csv,tipo=misma_compra,ingreso_compra,21518.0,0
+repetidas_ingreso_items,21.509,evidencia/compras_repetidas.csv,tipo=misma_compra,ingreso_items,21509.0,0
 repetidas_1_min,294,evidencia/compras_repetidas.csv,tipo=misma_compra,hasta_1_min,294,0
-otras_mismo_id_compras,15,evidencia/compras_repetidas.csv,tipo=otra_compra,compras,15,0
+otras_mismo_id_compras,15,evidencia/compras_repetidas.csv,tipo=otra_compra,registros,15,0
 otras_mismo_id_ingreso,1.190,evidencia/compras_repetidas.csv,tipo=otra_compra,ingreso_compra,1190.0,0
+sin_id_en_cero,450,evidencia/compras_sin_id.csv,grupo=sin_id_en_cero,registros,450,0
+sin_id_con_ingreso,456,evidencia/compras_sin_id.csv,grupo=sin_id_con_ingreso,registros,456,0
+sin_id_parecen_repetidas,30,evidencia/compras_sin_id.csv,grupo=sin_id_con_ingreso,parecen_repetidas,30,0
+sin_id_ingreso_repetido,1.110,evidencia/compras_sin_id.csv,grupo=sin_id_con_ingreso,ingreso_compra_repetido,1110.0,0
+con_id_iguales,176,evidencia/compras_sin_id.csv,grupo=con_id,parecen_repetidas,176,0
+con_id_compras,4.466,evidencia/compras_sin_id.csv,grupo=con_id,registros,4466,0
 lista_vista_eventos,386.068,evidencia/lista_de_productos.csv,evento=view_item;medida=eventos,valor,386068.0,0
 lista_vista_sin_productos,144.192,evidencia/lista_de_productos.csv,evento=view_item;medida=sin_productos,valor,144192.0,0
 lista_vista_un_producto,8.726,evidencia/lista_de_productos.csv,evento=view_item;medida=un_producto,valor,8726.0,0

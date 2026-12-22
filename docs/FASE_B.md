@@ -120,7 +120,8 @@ cuentas que no son una celda se sacaron con Python leyendo esos CSV, y se dice c
    salen tres veces o más.
 5. **Compras sin productos.** Fila 17: 2. En `04_cuadre`, `sin_items` = 0: las dos caen antes en `sin_id` o en
    `duplicada` (el orden de las categorías). No es un error.
-6. **`item_id` con más de un `item_name`.** Fila 24: 6 de 1.375 (0,44 %). `05_productos` tiene 1.381 filas y 1.375
+6. **`item_id` con más de un `item_name`.** (Desde el 22-dic-2026 lo que aquí se llama «vistas» es «en pantalla», y
+   `tasa_compra_pct` es `pct_pantalla_a_compra`: ver «Correcciones del 22-dic-2026».) Fila 24: 6 de 1.375 (0,44 %). `05_productos` tiene 1.381 filas y 1.375
    `item_id` distintos: esos 6 salen en dos filas cada uno. En 2 de los 6 la diferencia es solo `&quot;` frente a `"`.
    **Hallazgo más grande:** de las 1.381 filas, solo 5 tienen vistas y compras a la vez; 806 tienen compras sin
    vistas y 425 vistas sin compras. Las compras están todas en ids numéricos (14.072 sesiones con compra) y ninguna
@@ -168,13 +169,20 @@ cuentas que no son una celda se sacaron con Python leyendo esos CSV, y se dice c
    `sesiones_carrito` cuenta solo el producto con `quantity` mayor que cero: los pares bajan de 274.141 a 29.591. Las tasas
    se llaman `pct_pantalla_a_carrito` y `pct_pantalla_a_compra`. La de compra no cambia; la de carrito sí.
    **Resultado:** `job_i0wEF8bdKXPe-BXZQMlr1UrIIZ7V`, 429 filas, los mismos nombres. Los 5 ejemplos del README son los mismos.
+   Una de esas filas es `(not set)` (409 sesiones con compra) y no es un producto: quedan 428 nombres, y los que tienen pantalla
+   y compra son 387, no 388.
 2. **«Ver productos» en el embudo.** `view_item` también sale en páginas con lista y a veces sin ningún producto. El embudo
    cuenta el evento y no los productos, así que sus cifras no cambian. **Decisión:** se aclara en `sql/03_embudo.sql` y en el
    README. La consulta corrió otra vez (`job_3HHaRQxEWmhr2QV6vPc8fiNH-7T2`) y sus 791 filas salieron idénticas.
-3. **Las 335 duplicadas.** Comparando usuario, sesión, monto y productos, 320 son la misma compra registrada dos veces
-   (21.518) y 15 son compras distintas que comparten el id (1.190). Es el chequeo `sql/chequeos/compras_repetidas.sql`
+3. **Las 335 duplicadas.** Comparando usuario, sesión, monto y productos, 320 son registros repetidos de una compra que
+   ya estaba y 15 son compras distintas que comparten el id (1.190). Detrás de los 320 registros hay 314 compras. Sobran 21.518
+   en la suma por compra y 21.509 en la suma por productos. Es el chequeo `sql/chequeos/compras_repetidas.sql`
    (`evidencia/compras_repetidas.md`). **Decisión:** `04_cuadre` sigue igual, porque su regla es el id. Lo que cambia es el
-   consejo: para sumar el ingreso se sacan las 320, no las 335.
+   consejo: para sumar el ingreso se sacan los 320 registros repetidos, no los 335.
+4. **Las 906 compras sin id.** Busqué repetidas con el mismo criterio, sin el id (`sql/chequeos/compras_sin_id.sql`,
+   `evidencia/compras_sin_id.md`). 450 valen 0 en los dos ingresos. De las 456 con ingreso, 30 son iguales a otra anterior y
+   suman 1.110. No alcanza para decir que son repetidas: entre compras con ids distintos también pasa, en 176 de 4.466.
+   **Decisión:** se quedan todas en `sin_id` y el README lo cuenta como un indicio, no como una prueba.
 
 ## Lista de comprobación final
 
@@ -190,7 +198,7 @@ Estado al 22-dic-2026.
 - [x] `resultados/maquina/`, `resultados/excel/` y `resultados/manifiesto.json` con las 8 consultas (`05_productos`
   y `03_embudo` corridas de nuevo el 22-dic-2026 y normalizadas con su huella).
 - [x] Chequeo de moneda en `evidencia/moneda.md` (paso 5): 0 de 5.692 compras en otra moneda.
-- [x] `scripts/correr_pruebas.py`: 164 aprobadas, 0 omitidas, 0 fallidas (22-dic-2026).
+- [x] `scripts/correr_pruebas.py`: 170 aprobadas, 0 omitidas, 0 fallidas (22-dic-2026).
 - [x] `scripts/normalizar.py --verificar`: «Manifiesto al día».
 - [x] Días con datos = tablas que reporta `00_perfil` (lo revisa una prueba): 92 y 92.
 - [x] Hoja de Sheets con números como números. En vez de leer 5 celdas se compararon las sumas de cada columna con los CSV

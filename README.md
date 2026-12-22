@@ -4,8 +4,9 @@
 
 <!-- cifras -->
 **Los dos ingresos de la tienda casi coinciden, y aun así ninguno sirve tal cual.** Uno da 362.165 dólares y el otro
-362.110: solo 55 de diferencia. Pero los dos cuentan 320 compras que quedaron registradas dos veces (21.518 dólares
-de más), y 906 de las 5.692 compras no traen id, así que en esas no puedo saber si hay más repetidas.
+362.110: solo 55 de diferencia. Pero los dos cuentan 320 registros repetidos de compras que ya estaban (sobran 21.518
+dólares en una suma y 21.509 en la otra). Y 906 de las 5.692 compras no traen id: ahí busqué repetidas y no pude
+comprobar si las hay.
 <!-- /cifras -->
 
 ![Página 1 del tablero: compras por categoría, diferencia total de 55 dólares y compras que no cuadran por tamaño de la diferencia](capturas/01_cuadre.png)
@@ -60,10 +61,15 @@ Es poca plata, pero el total engaña porque sale de partes que se cancelan:
 - Las 335 duplicadas casi no cambian la diferencia, pero las dos sumas las cuentan, y por el lado de la compra
   valen 22.708. Antes decía aquí que no podía comprobar si eran la misma compra. Sí se puede: 320 repiten el usuario,
   la sesión, el monto y los productos de otra anterior con el mismo id, y 294 de ellas llegaron antes de un minuto. Son
-  la misma compra registrada dos veces y suman 21.518. Las otras 15 (1.190) son de otro usuario: son compras distintas
-  que comparten el id.
+  registros que sobran, no compras nuevas. Detrás hay 314 compras, porque algunas quedaron más de dos veces. Sobran
+  21.518 en la suma por compra y 21.509 en la suma por productos. Las otras 15 (1.190) son de otro usuario: son compras
+  distintas que comparten el id.
+- En las 906 sin id busqué repetidas con el mismo criterio: usuario, sesión, monto y productos. De ellas, 450 valen 0 en
+  los dos ingresos. De las 456 que sí tienen ingreso, 30 son iguales a otra anterior y suman 1.110. Es un indicio, no una
+  prueba. Entre las compras con ids distintos también pasa, en 176 de 4.466, y una sola de esas 30 llegó antes de un
+  minuto.
 
-¿En cuál confiar? En ninguna de las dos tal cual. Primero hay que sacar las 320 repetidas (no las 335) y decidir qué
+¿En cuál confiar? En ninguna de las dos tal cual. Primero hay que sacar los 320 registros repetidos (no los 335) y decidir qué
 hacer con las compras sin id. La moneda no es la causa: ninguna compra viene en otra moneda (ver «Qué tan sucios vienen los
 datos reales»).
 
@@ -87,8 +93,9 @@ De las 833 que difieren, 754 difieren en un dólar, 73 en dos, 4 en tres y 2 en 
 no tienen diferencia entre la compra y sus productos, y de las 906 sin id, 804 tampoco.
 <!-- /cifras -->
 
-Ese conteo está en `evidencia/cuadre_diferencias.csv` y el de las repetidas en
-[evidencia/compras_repetidas.md](evidencia/compras_repetidas.md). La lista compra por compra no va en el repo: quien la quiera la
+Ese conteo está en `evidencia/cuadre_diferencias.csv`, el de las repetidas en
+[evidencia/compras_repetidas.md](evidencia/compras_repetidas.md) y el de las compras sin id en
+[evidencia/compras_sin_id.md](evidencia/compras_sin_id.md). La lista compra por compra no va en el repo: quien la quiera la
 saca corriendo `sql/04_cuadre.sql` en BigQuery, que en el sandbox es gratis.
 
 **Los productos.** <!-- cifras -->Aquí me había equivocado. Contaba como visto y como agregado al carrito cada producto que
@@ -102,7 +109,7 @@ Esto es lo que traen esos dos eventos (lo mide `sql/chequeos/lista_de_productos.
 - **`view_item`:** 386.068 eventos. 144.192 llegan sin ningún producto y 8.726 con uno solo. Los demás traen una lista. Con
   esto no se puede saber qué producto abrió la persona.
 - **`add_to_cart`:** 58.543 eventos, con 11,4 productos en promedio. En 37.257 (el 63,6 %) un solo producto trae cantidad:
-  ese es el que se agregó. Los otros 21.286 no dicen cuál fue y no los cuento.
+  ese es el que cuento como agregado. Los otros 21.286 no dicen cuál fue y no los cuento.
 
 Para saber si la cantidad sirve de marca miré las sesiones que terminaron en compra. De los productos con cantidad se
 compró el 48,2 %. De los que solo venían en la lista, el 3,4 %.
@@ -112,8 +119,9 @@ compró el 48,2 %. De los que solo venían en la lista, el 3,4 %.
 la página y la compra del mismo producto llegan con ids distintos.
 
 <!-- cifras -->
-Salen 429 nombres. De ellos, 388 salieron en pantalla y se compraron, 33 salieron y no tienen ninguna compra, y 8 tienen
-compras y nunca salieron en pantalla.
+Salen 429 filas. Una no es un producto: es `(not set)`, 409 sesiones que compraron algo que llegó sin nombre. De los otros 428
+nombres, 387 salieron en pantalla y se compraron, 33 salieron y no tienen ninguna compra, y 8 tienen compras y nunca
+salieron en pantalla.
 <!-- /cifras -->
 
 Para responder la pregunta 3 tomé los productos que más salen: los que tienen 4.000 sesiones en pantalla o más y al
@@ -138,8 +146,11 @@ Advertencias sobre estas cifras:
 - **El carrito es un mínimo.** <!-- cifras -->Los eventos que no dicen cuál producto se agregó son el 8,8 % en noviembre, el
   37,2 % en diciembre y el 48,1 % en enero<!-- /cifras -->. Un producto que se vendió más en enero sale con menos carritos
   de los que tuvo, así que esa columna no sirve para comparar un producto con otro.
+- **Hay una gorra que se sale de todo.** <!-- cifras -->YouTube Twill Sandwich Cap Black tiene 1.851 sesiones con carrito, el
+  18,60 % de las que la tuvieron en pantalla, y solo 88 de compra<!-- /cifras -->. No sé si la agregaron tanto o si la cantidad ya
+  venía puesta en la página, así que no saco conclusiones de esa cifra.
 - **Una fila no siempre es un solo producto.** Dos productos distintos con el mismo nombre quedan en una sola fila.
-  Y en <!-- cifras -->413 de los 429 nombres<!-- /cifras --> se juntaron más de un id. No comprobé si esos ids son
+  Y en <!-- cifras -->413 de los 428 nombres<!-- /cifras --> se juntaron más de un id. No comprobé si esos ids son
   variantes del mismo producto (talla o color) o ids repetidos para lo mismo.
 - **El porcentaje de compra es un piso, no una medida exacta.** El nombre con que un producto sale en pantalla y el
   nombre con que se compra no siempre se escriben igual. Por ejemplo, <!-- cifras -->«Google F/C Long Sleeve Tee Charcoal»
@@ -161,14 +172,15 @@ Lo mide `sql/01_calidad.sql`. Lo que encontré y lo que decidí:
   `(not set)`. Es casi una de cada seis compras, y el cuadre no las puede revisar.
 - **`<Other>` en `transaction_id`.** 0. La regla de `sin_id` no cambia nada aquí.
 - **Ids repetidos.** 326 `transaction_id` salen en más de una compra, de 4.451 distintos. Como algunos salen tres
-  veces o más, dan 335 copias de más: son las duplicadas del cuadre.
+  veces o más, dan 335 compras cuyo id ya había salido: son las duplicadas del cuadre (320 registros repetidos y 15 compras
+  distintas).
 - **Compras sin productos.** sql/01_calidad.sql cuenta 2, pero en el cuadre la categoría sin productos queda en 0.
   Las dos caen antes en sin id o en duplicada, porque cada compra va a la primera categoría que cumple.
 - **Productos con más de un nombre.** 6 `item_id` de 1.375 traen dos nombres. Eso es poco. Lo grave es otra cosa:
   en esta muestra, la lista de la página y la compra de un producto casi nunca llegan con el mismo `item_id` (la lista
   trae ids tipo `GGOE…` y las compras ids numéricos). La primera versión de sql/05_productos.sql agrupaba por
   `item_id`, así que dejaba la pantalla en una fila y la compra en otra, y el porcentaje de compra salía en cero casi siempre. Por eso
-  la cambié para agrupar por el nombre limpio del producto, y la corrí de nuevo: salen 429 nombres (ver «Los
+  la cambié para agrupar por el nombre limpio del producto, y la corrí de nuevo: salen 429 filas (ver «Los
   productos»).
 - **Fuente de tráfico.** `traffic_source.source` viene en `<Other>` en el 26,33 % de los eventos y el medio en el
   13,91 %. En sql/06_fuentes.sql la fuente que más ingreso trae es google / organic (95.775), y después del
@@ -248,6 +260,7 @@ flowchart LR
 | ¿Los totales dan igual por otro camino? | `sql/control_totales.sql` |
 | ¿Los productos de un evento son el que se vio o agregó, o la lista de la página? | `sql/chequeos/lista_de_productos.sql` |
 | ¿Las duplicadas son la misma compra? | `sql/chequeos/compras_repetidas.sql` |
+| ¿Hay repetidas entre las compras sin id? | `sql/chequeos/compras_sin_id.sql` |
 
 Algunas decisiones:
 
@@ -314,12 +327,14 @@ redondeado y con punto decimal, no una medida exacta (detalle en `evidencia/byte
 | Chequeo de moneda | 53.45 MB | 54 MB |
 | Chequeo de la lista de productos | 1.89 GB | 1.89 GB |
 | Chequeo de las compras repetidas | 1.93 GB | 1.93 GB |
+| Chequeo de las compras sin id | 1.93 GB | 1.93 GB |
 | Las 8 pruebas de `pruebas_sql/bigquery/` | 0 B cada una | 0 B cada una |
 
 Casi todas corrieron una vez, el 14-dic-2026. `05_productos` va por la tercera: la primera agrupaba por `item_id`, la
 segunda contaba la lista como si fuera el producto, y la del 22-dic-2026 es la vigente. `03_embudo` corrió otra vez el
-22-dic-2026 porque le cambié los comentarios. Los dos últimos chequeos son de ese día. La tabla trae los bytes de la
-corrida vigente y todas están en `evidencia/bytes_consola.csv`.
+22-dic-2026 porque le cambié los comentarios. Los tres últimos chequeos son de ese día y corrieron dos
+veces, porque les agregué cuentas o les corregí un comentario. La tabla trae los bytes de la corrida vigente y todas están en
+`evidencia/bytes_consola.csv`.
 
 Ninguna pasó del tope por consulta de `config.ejemplo.toml` (10 GiB).
 
@@ -404,7 +419,7 @@ Las respuestas esperadas las calculé a mano en `pruebas_sql/esperado/`, con una
 Último resultado, de `resultados_pruebas/pytest_ultimo.txt`. Ya no hay omitidas: las que esperaban los resultados
 reales ahora corren sobre ellos.
 
-PRUEBAS: 164 aprobadas · 0 omitidas (esperan FASE B) · 0 fallidas
+PRUEBAS: 170 aprobadas · 0 omitidas (esperan FASE B) · 0 fallidas
 
 Ninguna falla ni queda omitida. `test_manifiesto_al_dia` volvió a pasar al correr `05_productos` y `03_embudo` de nuevo y normalizar sus
 resultados (`scripts/normalizar.py --verificar` dice «Manifiesto al día»).
@@ -435,12 +450,12 @@ escrito en cualquier otra columna, o en cualquier otro archivo, sigue saltando.
 
 | Carpeta | Qué tiene |
 |---|---|
-| `sql/` | Las 8 consultas, comentadas, y en `sql/chequeos/` las 2 que revisan una duda concreta |
+| `sql/` | Las 8 consultas, comentadas, y en `sql/chequeos/` las 3 que revisan una duda concreta |
 | `scripts/` | `correr.py` (ruta automática con tope de costo), `normalizar.py` (formatos y manifiesto), `verificar_cifras.py`, `recortar_detalle.py` (saca del cuadre la lista compra por compra y la deja contada), `resumen_productos.py` (las cuentas de `05_productos` que citan las cifras), `cotejo_tablero.py`, `correr_pruebas.py` y los generadores de la maqueta y de las pruebas para BigQuery |
 | `pruebas/` | Las pruebas con pytest |
 | `pruebas_sql/` | Los eventos ficticios, las respuestas esperadas y las pruebas para BigQuery |
 | `resultados/` | Los resultados resumidos de cada consulta sobre la muestra real, en formato máquina y en formato Excel en español, y el manifiesto con huellas |
-| `evidencia/` | Lo que se anotó de la consola: bytes y `job_id` de cada corrida, el conteo de las compras que no cuadran, los chequeos de moneda, de fuente por usuario, de lista de productos y de compras repetidas, y la búsqueda de la licencia |
+| `evidencia/` | Lo que se anotó de la consola: bytes y `job_id` de cada corrida, el conteo de las compras que no cuadran, los chequeos de moneda, de fuente por usuario, de lista de productos, de compras repetidas y de compras sin id, y la búsqueda de la licencia |
 | `docs/` | La guía del tablero, los pasos para correr sobre la muestra real y la maqueta |
 | `revision/` | Script para pedirle una segunda opinión a una IA local por ángulos |
 | `cifras.csv` | De dónde sale cada cifra del README |

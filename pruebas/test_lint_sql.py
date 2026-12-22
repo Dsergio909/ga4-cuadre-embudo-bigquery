@@ -20,7 +20,7 @@ def test_estan_todas_las_consultas():
     nombres = {a.stem for a in ARCHIVOS}
     assert nombres == {"00_perfil", "01_calidad", "02_diario", "03_embudo", "04_cuadre",
                        "05_productos", "06_fuentes", "control_totales"}
-    assert {a.stem for a in CHEQUEOS} == {"lista_de_productos", "compras_repetidas"}
+    assert {a.stem for a in CHEQUEOS} == {"lista_de_productos", "compras_repetidas", "compras_sin_id"}
 
 
 @pytest.mark.parametrize("archivo", ARCHIVOS + CHEQUEOS, ids=lambda a: a.name)

@@ -3,6 +3,8 @@ evidencia/productos_resumen.csv (id,valor) para que cifras.csv lo pueda citar.
 
 Cuentas:
   nombres                  filas del resultado (un nombre limpio por fila)
+  nombres_sin_dato         de esas filas, las que no son un producto: (not set) y (sin dato)
+  nombres_producto         las demás. Las cuentas que siguen son solo sobre estas
   nombres_varios_ids       nombres con item_ids_distintos > 1
   nombres_pantalla_compra  nombres con sesiones_en_pantalla > 0 y sesiones_compra > 0
   nombres_solo_pantalla    nombres con sesiones_en_pantalla > 0 y sesiones_compra = 0
@@ -23,15 +25,19 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 ENTRADA = RAIZ / "resultados" / "maquina" / "05_productos.csv"
 SALIDA = RAIZ / "evidencia" / "productos_resumen.csv"
+SIN_DATO = {"(not set)", "(sin dato)"}
 
 
 def contar(ruta: Path = ENTRADA) -> list[tuple[str, int]]:
     with ruta.open(encoding="utf-8", newline="") as f:
-        filas = list(csv.DictReader(f))
+        todas = list(csv.DictReader(f))
+    filas = [x for x in todas if x["item_name"] not in SIN_DATO]
     pantalla = lambda x: int(x["sesiones_en_pantalla"])  # noqa: E731
     compras = lambda x: int(x["sesiones_compra"])  # noqa: E731
     return [
-        ("nombres", len(filas)),
+        ("nombres", len(todas)),
+        ("nombres_sin_dato", len(todas) - len(filas)),
+        ("nombres_producto", len(filas)),
         ("nombres_varios_ids", sum(1 for x in filas if int(x["item_ids_distintos"]) > 1)),
         ("nombres_pantalla_compra", sum(1 for x in filas if pantalla(x) > 0 and compras(x) > 0)),
         ("nombres_solo_pantalla", sum(1 for x in filas if pantalla(x) > 0 and compras(x) == 0)),

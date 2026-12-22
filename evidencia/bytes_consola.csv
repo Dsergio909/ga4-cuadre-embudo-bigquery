@@ -37,3 +37,7 @@ consulta_3a_corrida,05_productos.sql,job_i0wEF8bdKXPe-BXZQMlr1UrIIZ7V,1.09 GB,11
 consulta_2a_corrida,03_embudo.sql,job_3HHaRQxEWmhr2QV6vPc8fiNH-7T2,1.04 GB,1116691497,1.04 GB,1.04 GB,1116691497,16:55
 chequeo,chequeos/lista_de_productos.sql,job_gMB1pfni2zEEB0fIAIHjj2gNY4h1,1.89 GB,2029372047,1.89 GB,1.89 GB,2029372047,16:56
 chequeo,chequeos/compras_repetidas.sql,job__xA-73yEDmI3oiG3DUdzyteHOA9h,1.93 GB,2072321720,1.93 GB,1.93 GB,2072321720,16:56
+chequeo,chequeos/compras_sin_id.sql,job_B87nojZpq0crsHTktup2ARa0DDG7,1.93 GB,2072321720,1.93 GB,1.93 GB,2072321720,17:29
+chequeo_2a_corrida,chequeos/compras_sin_id.sql,job_8l2BYYKTsx44q4ypJovbwIvLmjRg,no leido,,1.93 GB,1.93 GB,2072321720,17:30
+chequeo_2a_corrida,chequeos/compras_repetidas.sql,job_uO_Yz5LNV4OjCtU6aMHqaadAbFpN,1.93 GB,2072321720,1.93 GB,1.93 GB,2072321720,17:31
+chequeo_2a_corrida,chequeos/lista_de_productos.sql,job_Kk4q9KeM8326ctQMtkQTG364neob,1.89 GB,2029372047,1.89 GB,1.89 GB,2029372047,17:32

@@ -7,6 +7,7 @@ add_to_cart,eventos,58543.0
 add_to_cart,pares_con_marca,29591.0
 add_to_cart,pares_en_lista,274141.0
 add_to_cart,pct_con_marca,63.64
+add_to_cart,productos_maximo,12.0
 add_to_cart,productos_mediana,12.0
 add_to_cart,productos_por_sesion_con_marca,1.95
 add_to_cart,productos_por_sesion_en_lista,18.05
@@ -24,6 +25,7 @@ view_item,eventos,386068.0
 view_item,pares_con_marca,17188.0
 view_item,pares_en_lista,1108622.0
 view_item,pct_con_marca,4.95
+view_item,productos_maximo,12.0
 view_item,productos_mediana,12.0
 view_item,productos_por_sesion_con_marca,0.22
 view_item,productos_por_sesion_en_lista,14.39

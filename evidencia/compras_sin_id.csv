@@ -1,0 +1,4 @@
+grupo,registros,sin_productos,ingreso_compra,ingreso_items,parecen_repetidas,compras_distintas,ingreso_compra_repetido,ingreso_items_repetido,hasta_1_min,hasta_30_min,mas_de_30_min,iguales_a_una_con_id
+con_id,4466,0,308830.0,308751.0,176,90,6563.0,6566.0,0,167,9,0
+sin_id_con_ingreso,456,0,31817.0,31850.0,30,13,1110.0,1109.0,1,20,9,0
+sin_id_en_cero,450,2,0.0,0.0,39,14,0.0,0.0,2,36,1,0

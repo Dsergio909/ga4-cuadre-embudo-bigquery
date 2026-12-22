@@ -1,7 +1,9 @@
 id,valor
 nombres,429
+nombres_sin_dato,1
+nombres_producto,428
 nombres_varios_ids,413
-nombres_pantalla_compra,388
+nombres_pantalla_compra,387
 nombres_solo_pantalla,33
 nombres_solo_compra,8
 nombres_solo_carrito,0

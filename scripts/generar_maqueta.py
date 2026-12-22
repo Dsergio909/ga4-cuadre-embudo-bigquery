@@ -143,7 +143,7 @@ def pagina_embudo() -> str:
         + f"<td class=n>{num(v[7]['pct_del_inicio'])}</td></tr>"
         for p, v in sorted(paises.items(), key=lambda x: -float(x[1][1]["sesiones"]))
     )
-    pasos_cortos = ["Vista", "Carrito", "Pago inic.", "Envío", "Medio pago", "Compra"]
+    pasos_cortos = ["view_item", "Carrito", "Pago inic.", "Envío", "Medio pago", "Compra"]
     return f"""
 <section class="pagina">
   <p class="num-pagina">2 de 3 · Embudo · {ETIQUETA}</p>
